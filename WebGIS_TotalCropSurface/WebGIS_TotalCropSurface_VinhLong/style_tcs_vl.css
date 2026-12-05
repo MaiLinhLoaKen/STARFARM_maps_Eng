@@ -1,0 +1,31 @@
+html,body,#map{height:100%;margin:0}
+body{font:14px/1.4 "gill sans",system-ui,sans-serif;color:#1d2a27}
+#ttl{position:absolute;z-index:800;left:56px;top:10px;margin:0;max-width:calc(100% - 80px);font-size:18px;font-weight:600;background:#fffffff2;padding:6px 12px;border-radius:4px;box-shadow:0 1px 4px #0003}
+#ttl:empty{display:none}
+#legend{position:absolute;right:12px;bottom:24px;z-index:800;max-height:55%;overflow:auto;display:flex;flex-direction:column;gap:8px}
+.lg{background:#ffffffc9;padding:8px 10px;border-radius:4px;box-shadow:0 1px 4px #0003;min-width:140px}
+.sw{display:inline-block;width:14px;height:14px;margin-right:6px;vertical-align:-2px;border:1px solid #0004}
+.ln{display:inline-block;width:26px;height:0;margin-right:8px;vertical-align:middle}
+.bar{display:block;height:10px;margin:3px 0 2px;border:1px solid #0003}
+.rng{display:flex;justify-content:space-between;font-size:12px}
+.pp{border-collapse:collapse}.pp th{text-align:left;padding:2px 12px 2px 0;font-weight:600;vertical-align:top}.pp td{padding:2px 0}
+.lbl{background:none;border:0;box-shadow:none;font-weight:600;color:#222;text-shadow:0 0 3px #fff,0 0 3px #fff}.lbl:before{display:none}
+@media (max-width:600px){#legend{bottom:12px;right:8px;max-height:35%}.lg{min-width:110px;font-size:12px}}
+.globe{pointer-events:none;filter:drop-shadow(3px 6px 6px rgba(0,0,0,.35))}
+.globe canvas{width:100%;height:100%;display:block}
+/* Grey zoom (+ / −) and home buttons */
+.leaflet-bar a {
+  background-color: #d9d9d982;
+  color: #4a4a4a;                    /* the +, − and house icon color */
+  border-bottom-color: #b5b5b5;      /* thin line between the buttons */
+}
+.leaflet-bar a:hover,
+.leaflet-bar a:focus {
+  background-color: #d9d9d982;
+  color: #222;
+}
+.leaflet-bar a.leaflet-disabled {    /* a zoom button that can't go any further */
+  background-color: #d9d9d982;
+  color: #9a9a9a;
+}
+.leaflet-bar { border-color: #b5b5b5; }
