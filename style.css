@@ -1377,7 +1377,7 @@ footer .fund {
 
 /*Make the Total Crop Surface carousel a bit shorter on desktop, so the next section can peek in from below*/
 @media (min-width: 1000px) {
-  .crop { min-height: 95vh; min-height: 95svh; padding-top: 60px; padding-bottom: 80px; }
+  .crop { min-height: 100vh; min-height: 100svh; padding-top: 60px; padding-bottom: 80px; }
 }
 
 /*Make the Total Crop Surface carousel taller on smaller screens, so the map + chart can be seen without scrolling*/
