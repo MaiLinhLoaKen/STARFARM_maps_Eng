@@ -25,7 +25,7 @@
 const CONFIG = {
   title: '',   // browser tab + top-left of the map
   basemap: 'none',
-  view: { center: [10.0, 105.5], zoom: 8.25 },         // start view. Delete this line to zoom to the first vector layer
+  view: { center: [10.0, 105.5], zoom: { phone: 7.5, tablet: 8, desktop: 8.25 } },         // start view. Delete this line to zoom to the first vector layer
   layerControl: false,                              // true = checkbox list so viewers can toggle layers
   legend: true,
   zoomControl: true,
@@ -451,7 +451,9 @@ async function addGlobe(map, o) {                  // small 3D globe drawn with 
   map.on('zoomend', () => { ZS = zscale(map.getZoom()); clearHL(); CONFIG.layers.forEach(l => l.groups && l.groups.forEach(({ gj, st }) => gj.setStyle(f => featStyle(st, f)))); });
   MAP = map; map.on('popupclose', clearHL);
   map.on('click', e => { const h = rasterAt(e.latlng); if (h) map.openPopup(L.popup({ maxHeight: 260 }).setLatLng(e.latlng).setContent(h)); });
-  const v = CONFIG.view; map.setView(v ? v.center : [16, 106], v ? v.zoom : 6);
+  const v = CONFIG.view, w = window.innerWidth,
+    z = v ? (typeof v.zoom === 'object' ? (w < 600 ? v.zoom.phone : w < 1000 ? v.zoom.tablet : v.zoom.desktop) : v.zoom) : 6;
+  map.setView(v ? v.center : [16, 106], z);
     // Home button: back to the study area, under the + / - buttons
   const home = { center: map.getCenter(), zoom: map.getZoom() };
   const HomeControl = L.Control.extend({
@@ -491,6 +493,9 @@ async function addGlobe(map, o) {                  // small 3D globe drawn with 
   if (CONFIG.countryLabels) addCountryLabels(map, CONFIG.countryLabels).catch(e => console.error(e));
   if (CONFIG.globe) addGlobe(map, CONFIG.globe).catch(e => console.error(e));
   if (CONFIG.legend) document.getElementById('legend').innerHTML = legendAll(ok.filter(([l]) => l.visible !== false).map(([l]) => l));
+  const lg = document.getElementById('legend'),
+    syncLg = () => document.documentElement.style.setProperty('--lg-h', innerWidth <= 760 ? lg.offsetHeight + 12 + 'px' : '0px');
+  new ResizeObserver(syncLg).observe(lg); syncLg();
   if (!v) { const first = ok.find(([l, ly]) => ly.getBounds && !l.gr); if (first) map.fitBounds(first[1].getBounds()); }
   if (failed.length) alert('Some layers could not load:\n' + failed.join('\n') + '\n\nIf you opened index.html by double-clicking, run a local server instead (see instructions).');
 })();

@@ -39,3 +39,18 @@ body{font:14px/1.4 "gill sans",system-ui,sans-serif;color:#1d2a27}
 .leaflet-popup-content-wrapper {
   border-radius: 6px;
 }
+
+/*Legends at the bottom, in a row*/
+@media (max-width: 760px) {
+  #legend {
+    left: 8px; right: 8px; bottom: 8px;
+    max-height: 40%;
+    flex-direction: row; flex-wrap: wrap;   /* boxes side by side, wrapping if they don't fit */
+    align-items: flex-end;
+    gap: 6px;
+  }
+  .lg { min-width: 0; padding: 6px 8px; font-size: 11px; }
+  .lg > b { display: block; }                           /* title on its own line */
+  .lg > div { display: inline-block; margin-right: 10px; }   /* items inside a box in one row */
+  .leaflet-bottom { margin-bottom: var(--lg-h, 0px); }  /* lift scale bar, globe and attribution above it */
+}
