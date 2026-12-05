@@ -63,4 +63,4 @@ body{font:14px/1.4 "gill sans",system-ui,sans-serif;color:#1d2a27}
 }
 
 /* Move the zoom buttons down so they don't overlap the title bar */
-.leaflet-top.leaflet-left { margin-top: 56px; }
+.leaflet-top.leaflet-left { margin-top: 52px; }

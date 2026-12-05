@@ -1211,7 +1211,7 @@ footer .fund {
     font-size: 12px;
   }
   .map-expand {
-    top: 8px;
+    top: 50px;    /* was 8px */
     right: 8px;
     padding: 9px 11px;
     font-size: 13px;
