@@ -89,7 +89,7 @@ const CONFIG = {
     },*/
     {
       name: 'Country boundaries',
-      url: 'D:/STARFARM_Me/WebGIS_Eng/WebGIS_SWI_Data/VietNam_BienGioiQG.geojson',
+      url: '/STARFARM_maps_Eng/WebGIS_SWI_Data/VietNam_BienGioiQG.geojson',
       group: 'Legend',                         // same group = one legend box
       legendScale: 1,                             // legend symbol size (1 = same as map, 0.8 = smaller)
       style: [                                    // I-beam + dot, pattern repeats every 18 px. Size stays the same at every zoom level.
@@ -102,7 +102,7 @@ const CONFIG = {
     },
     {
       name: 'Province boundaries',
-      url: 'D:/STARFARM_Me/WebGIS_Eng/WebGIS_SWI_Data/VietNam_TinhThanhLine_Bound_Simplified.json',
+      url: '/STARFARM_maps_Eng/WebGIS_SWI_Data/VietNam_TinhThanhLine_Bound_Simplified.json',
       group: 'Legend',
       minZoom: 7,                                 // hide when zoomed out further than this
       style: [
@@ -112,14 +112,14 @@ const CONFIG = {
     },
     {
       name: 'Roads',
-      url: 'D:/STARFARM_Me/WebGIS_Eng/WebGIS_Methane_Data/DuongBo.geojson',
+      url: '/STARFARM_maps_Eng/WebGIS_Methane_Data/DuongBo.geojson',
       group: 'Legend',
       minZoom: 10,                                 // hide when zoomed out further than this
       style: { stroke: '#e31a1d33', weight: 1 }
     },
     {
       name: 'SWI Pct',
-      url: 'D:/STARFARM_Me/WebGIS_Eng/WebGIS_SWI_Data/SWI_Pct_Simplified.json',
+      url: '/STARFARM_maps_Eng/WebGIS_SWI_Data/SWI_Pct_Simplified.json',
       group: 'Legend',
       style: { fill: '#00000000', fillOp: 0.4, stroke: '#00000016', weight: 1 },
       label: 'NAME_2',
@@ -128,21 +128,21 @@ const CONFIG = {
     },
     {
       name: '2016 Observed Isoline',
-      url: 'D:/STARFARM_Me/WebGIS_Eng/WebGIS_SWI_Data/ObservedIsoline.geojson',
+      url: '/STARFARM_maps_Eng/WebGIS_SWI_Data/ObservedIsoline.geojson',
       group: 'Legend',
       minZoom: 10,                                 // hide when zoomed out further than this
       style: { stroke: '#ff7f00', weight: 1.75 }
     },
     {
       name: '2040 Predicted Worst case Isoline',
-      url: 'D:/STARFARM_Me/WebGIS_Eng/WebGIS_SWI_Data/WorstcaseIsoline.geojson',
+      url: '/STARFARM_maps_Eng/WebGIS_SWI_Data/WorstcaseIsoline.geojson',
       group: 'Legend',
       minZoom: 10,                                 // hide when zoomed out further than this
       style: { stroke: '#e31a1c', weight: 1.75 }
     },
     {
       name: '2016 Observed SWI',
-      url: 'D:/STARFARM_Me/WebGIS_Eng/WebGIS_SWI_Data/Intruded2016.geojson',
+      url: '/STARFARM_maps_Eng/WebGIS_SWI_Data/Intruded2016.geojson',
       group: 'Legend',
       style: {
         fill: '#f5ea1a', fillOp: 0.9, stroke: '#f5eb1a', weight: 1,
@@ -153,7 +153,7 @@ const CONFIG = {
     },
     {
       name: '2040 Predicted Worst case SWI',
-      url: 'D:/STARFARM_Me/WebGIS_Eng/WebGIS_SWI_Data/IntrudedDifference.geojson',
+      url: '/STARFARM_maps_Eng/WebGIS_SWI_Data/IntrudedDifference.geojson',
       group: 'Legend',                        
       style: { 
         fill: '#e31a1ddc', fillOp: 0.4, stroke: '#e31a1c', weight: 1,
@@ -164,14 +164,14 @@ const CONFIG = {
     },
     {
       name: '',
-      tiles: 'D:/STARFARM_Me/WebGIS_Eng/WebGIS_SWI_Data/Rice_lost_predict_Tile/{z}/{x}/{y}.png',
+      tiles: '/STARFARM_maps_Eng/WebGIS_SWI_Data/Rice_lost_predict_Tile/{z}/{x}/{y}.png',
       maxNativeZoom: 14,            // the Maximum zoom you chose in QGIS; closer zoom enlarges the tiles
       legend: [{ color: '#f37b4c', label: 'Rice lost prediction in 2040' }],
       style: { opacity: 0.9 }
     },
     {
       name: '',
-      tiles: 'D:/STARFARM_Me/WebGIS_Eng/WebGIS_SWI_Data/Rice_2016_Tile/{z}/{x}/{y}.png',
+      tiles: '/STARFARM_maps_Eng/WebGIS_SWI_Data/Rice_2016_Tile/{z}/{x}/{y}.png',
       maxNativeZoom: 14,            // the Maximum zoom you chose in QGIS; closer zoom enlarges the tiles
       legend: [{ color: '#c0d57b', label: 'Rice cultivated area in 2016' }],
       style: { opacity: 0.9 }

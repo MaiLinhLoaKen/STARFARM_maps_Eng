@@ -5,44 +5,44 @@
    1. PICTURES AND MAP ADDRESSES (edit these)
    ============================================================ */
 const IMG = {
-  cover: "D:/STARFARM_Me/WebGIS_Eng/StoryMap_Photo/bigpainting.png",
-  nextBg: "D:/STARFARM_Me/WebGIS_Eng/StoryMap_Photo/sen_flower_pattern.jpg",
-  farmer: "D:/STARFARM_Me/WebGIS_Eng/StoryMap_Photo/TrongLua6.png", // Farmer picture
-  logos: "D:/STARFARM_Me/WebGIS_Eng/StoryMap_Photo/logos_row (1).png", // Logos picture
-  overview: "D:/STARFARM_Me/WebGIS_Eng/WebGIS_Provinces/index.html", // Vietnam Mekong Delta map
+  cover: "/STARFARM_maps_Eng/StoryMap_Photo/bigpainting.png",
+  nextBg: "/STARFARM_maps_Eng/StoryMap_Photo/sen_flower_pattern.jpg",
+  farmer: "/STARFARM_maps_Eng/StoryMap_Photo/TrongLua6.png", // Farmer picture
+  logos: "/STARFARM_maps_Eng/StoryMap_Photo/logos_row (1).png", // Logos picture
+  overview: "/STARFARM_maps_Eng/WebGIS_Provinces/index.html", // Vietnam Mekong Delta map
   province: {
-    all: "D:/STARFARM_Me/WebGIS_Eng/StoryMap_Photo/Lua_pattern copy.jpg", // "All provinces" slide (first slide): paste the map link between the quotes
+    all: "/STARFARM_maps_Eng/StoryMap_Photo/Lua_pattern copy.jpg", // "All provinces" slide (first slide): paste the map link between the quotes
     angiang:
-      "D:/STARFARM_Me/WebGIS_Eng/WebGIS_TotalCropSurface/WebGIS_TotalCropSurface_AnGiang/index_tcs_ag.html",
-    camau: "D:/STARFARM_Me/WebGIS_Eng/WebGIS_TotalCropSurface/WebGIS_TotalCropSurface_Camau/index_tcs_cm.html",
-    cantho: "D:/STARFARM_Me/WebGIS_Eng/WebGIS_TotalCropSurface/WebGIS_TotalCropSurface_CanTho/index_tcs_ct.html",
+      "/STARFARM_maps_Eng/WebGIS_TotalCropSurface/WebGIS_TotalCropSurface_AnGiang/index_tcs_ag.html",
+    camau: "/STARFARM_maps_Eng/WebGIS_TotalCropSurface/WebGIS_TotalCropSurface_Camau/index_tcs_cm.html",
+    cantho: "/STARFARM_maps_Eng/WebGIS_TotalCropSurface/WebGIS_TotalCropSurface_CanTho/index_tcs_ct.html",
     dongthap:
-      "D:/STARFARM_Me/WebGIS_Eng/WebGIS_TotalCropSurface/WebGIS_TotalCropSurface_DongThap/indextcs_dt.html",
+      "/STARFARM_maps_Eng/WebGIS_TotalCropSurface/WebGIS_TotalCropSurface_DongThap/indextcs_dt.html",
     tayninh:
-      "D:/STARFARM_Me/WebGIS_Eng/WebGIS_TotalCropSurface/WebGIS_TotalCropSurface_TayNinh/index_tcs_tn.html",
+      "/STARFARM_maps_Eng/WebGIS_TotalCropSurface/WebGIS_TotalCropSurface_TayNinh/index_tcs_tn.html",
     vinhlong:
-      "D:/STARFARM_Me/WebGIS_Eng/WebGIS_TotalCropSurface/WebGIS_TotalCropSurface_VinhLong/index_tcs_vl.html",
+      "/STARFARM_maps_Eng/WebGIS_TotalCropSurface/WebGIS_TotalCropSurface_VinhLong/index_tcs_vl.html",
     // Total Crop Surface maps
   },
   intensity: {
-    2018: "D:/STARFARM_Me/WebGIS_Eng/WebGIS_CroppingIntensity/WebGIS_CroppingIntensity2018/index_ci2018.html",
-    2019: "D:/STARFARM_Me/WebGIS_Eng/WebGIS_CroppingIntensity/WebGIS_CroppingIntensity2019/index_ci2019.html",
-    2020: "D:/STARFARM_Me/WebGIS_Eng/WebGIS_CroppingIntensity/WebGIS_CroppingIntensity2020/index_ci2020.html",
-    2021: "D:/STARFARM_Me/WebGIS_Eng/WebGIS_CroppingIntensity/WebGIS_CroppingIntensity2021/index_ci2021.html",
-    2022: "D:/STARFARM_Me/WebGIS_Eng/WebGIS_CroppingIntensity/WebGIS_CroppingIntensity2022/index_ci2022.html",
-    2023: "D:/STARFARM_Me/WebGIS_Eng/WebGIS_CroppingIntensity/WebGIS_CroppingIntensity2023/index_ci2023.html",
-    2024: "D:/STARFARM_Me/WebGIS_Eng/WebGIS_CroppingIntensity/WebGIS_CroppingIntensity2024/index_ci2024.html",
+    2018: "/STARFARM_maps_Eng/WebGIS_CroppingIntensity/WebGIS_CroppingIntensity2018/index_ci2018.html",
+    2019: "/STARFARM_maps_Eng/WebGIS_CroppingIntensity/WebGIS_CroppingIntensity2019/index_ci2019.html",
+    2020: "/STARFARM_maps_Eng/WebGIS_CroppingIntensity/WebGIS_CroppingIntensity2020/index_ci2020.html",
+    2021: "/STARFARM_maps_Eng/WebGIS_CroppingIntensity/WebGIS_CroppingIntensity2021/index_ci2021.html",
+    2022: "/STARFARM_maps_Eng/WebGIS_CroppingIntensity/WebGIS_CroppingIntensity2022/index_ci2022.html",
+    2023: "/STARFARM_maps_Eng/WebGIS_CroppingIntensity/WebGIS_CroppingIntensity2023/index_ci2023.html",
+    2024: "/STARFARM_maps_Eng/WebGIS_CroppingIntensity/WebGIS_CroppingIntensity2024/index_ci2024.html",
   }, // Cropping Intensity maps
-  salinity: "D:/STARFARM_Me/WebGIS_Eng/WebGIS_SWI/index_swi.html", // Salt Water Intrusion map
-  farmerHoe: "D:/STARFARM_Me/WebGIS_Eng/StoryMap_Photo/TrongLua7.png", // Farmer hoeing picture
-  tractor: "D:/STARFARM_Me/WebGIS_Eng/StoryMap_Photo/xekeo.png", // Tractor picture
-  methaneCf: "D:/STARFARM_Me/WebGIS_Eng/WebGIS_Methane/WebGIS_Methane_Scen1/index_me1.html", // Methane map, 100% continuous flooding (left)
-  methaneAwd: "D:/STARFARM_Me/WebGIS_Eng/WebGIS_Methane/WebGIS_Methane_Scen11/index_me11.html", // Methane map, 100% AWD (right)
-  boatLotus: "D:/STARFARM_Me/WebGIS_Eng/StoryMap_Photo/LotusHarvest.png", // Lotus harvest picture, bottom right
-  boatFishing: "D:/STARFARM_Me/WebGIS_Eng/StoryMap_Photo/Fishing.png", // Fishing picture, bottom right
-  favicon: "D:/STARFARM_Me/WebGIS_Eng/StoryMap_Photo/ACROSS_Logo.png", // logo shown on the browser tab
-  quoteBg: "D:/STARFARM_Me/WebGIS_Eng/assets/quote-bg.jpg", // picture behind the farmer quote
-  footerLogos: "D:/STARFARM_Me/WebGIS_Eng/StoryMap_Photo/logos_row (1).png", // logos at the bottom of the About us column
+  salinity: "/STARFARM_maps_Eng/WebGIS_SWI/index_swi.html", // Salt Water Intrusion map
+  farmerHoe: "/STARFARM_maps_Eng/StoryMap_Photo/TrongLua7.png", // Farmer hoeing picture
+  tractor: "/STARFARM_maps_Eng/StoryMap_Photo/xekeo.png", // Tractor picture
+  methaneCf: "/STARFARM_maps_Eng/WebGIS_Methane/WebGIS_Methane_Scen1/index_me1.html", // Methane map, 100% continuous flooding (left)
+  methaneAwd: "/STARFARM_maps_Eng/WebGIS_Methane/WebGIS_Methane_Scen11/index_me11.html", // Methane map, 100% AWD (right)
+  boatLotus: "/STARFARM_maps_Eng/StoryMap_Photo/LotusHarvest.png", // Lotus harvest picture, bottom right
+  boatFishing: "/STARFARM_maps_Eng/StoryMap_Photo/Fishing.png", // Fishing picture, bottom right
+  favicon: "/STARFARM_maps_Eng/StoryMap_Photo/ACROSS_Logo.png", // logo shown on the browser tab
+  quoteBg: "/STARFARM_maps_Eng/assets/quote-bg.jpg", // picture behind the farmer quote
+  footerLogos: "/STARFARM_maps_Eng/StoryMap_Photo/logos_row (1).png", // logos at the bottom of the About us column
 };
 /* ===== GEOSERVER MAPS (optional) =====
    Type a layer name to show a live GeoServer map in place of that picture; leave "" to keep the picture.

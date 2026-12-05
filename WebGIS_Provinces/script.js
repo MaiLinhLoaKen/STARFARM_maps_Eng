@@ -89,7 +89,7 @@ const CONFIG = {
     },*/
     {
       name: 'Country boundaries',
-      url: 'D:/STARFARM_Me/WebGIS_Eng/WebGIS_Provinces_Data/VietNam_BienGioiQG.geojson',
+      url: '/STARFARM_maps_Eng/WebGIS_Provinces_Data/VietNam_BienGioiQG.geojson',
       group: 'Legend',                         // same group = one legend box
       legendScale: 1,                             // legend symbol size (1 = same as map, 0.8 = smaller)
       style: [                                    // I-beam + dot, pattern repeats every 18 px. Size stays the same at every zoom level.
@@ -102,7 +102,7 @@ const CONFIG = {
     },
     {
       name: 'Province boundaries',
-      url: 'D:/STARFARM_Me/WebGIS_Eng/WebGIS_Provinces_Data/VietNam_TinhThanhLine_Bound_Simplified.json',
+      url: '/STARFARM_maps_Eng/WebGIS_Provinces_Data/VietNam_TinhThanhLine_Bound_Simplified.json',
       group: 'Legend',
       minZoom: 7,                                 // hide when zoomed out further than this
       style: [
@@ -112,14 +112,14 @@ const CONFIG = {
     },
     {
       name: 'Roads',
-      url: 'D:/STARFARM_Me/WebGIS_Eng/WebGIS_Provinces_Data/DuongBo.geojson',
+      url: '/STARFARM_maps_Eng/WebGIS_Provinces_Data/DuongBo.geojson',
       group: 'Legend',
       minZoom: 10,                                 // hide when zoomed out further than this
       style: { stroke: '#e31a1d33', weight: 1 }
     },
     {
       name: 'An Giang',
-      url: 'D:/STARFARM_Me/WebGIS_Eng/WebGIS_Provinces_Data/AnGiang.geojson',
+      url: '/STARFARM_maps_Eng/WebGIS_Provinces_Data/AnGiang.geojson',
       group: 'Legend',                        
       style: { fill: '#f5eb1a', fillOp: 0.4, stroke: '#f5eb1a', weight: 1 },
       label: 'NAME_2',
@@ -127,7 +127,7 @@ const CONFIG = {
     },
     {
       name: 'Cà Mau',
-      url: 'D:/STARFARM_Me/WebGIS_Eng/WebGIS_Provinces_Data/CaMau.geojson',
+      url: '/STARFARM_maps_Eng/WebGIS_Provinces_Data/CaMau.geojson',
       group: 'Legend',                        
       style: { fill: '#a9deea', fillOp: 0.4, stroke: '#a9deea', weight: 1 },
       label: 'NAME_2',
@@ -135,7 +135,7 @@ const CONFIG = {
     },
     {
       name: 'Cần Thơ',
-      url: 'D:/STARFARM_Me/WebGIS_Eng/WebGIS_Provinces_Data/CanTho.geojson',
+      url: '/STARFARM_maps_Eng/WebGIS_Provinces_Data/CanTho.geojson',
       group: 'Legend',                        
       style: { fill: '#f2e08f', fillOp: 0.4, stroke: '#f2e08f', weight: 1 },
       label: 'NAME_2',
@@ -143,7 +143,7 @@ const CONFIG = {
     },
     {
       name: 'Đồng Tháp',
-      url: 'D:/STARFARM_Me/WebGIS_Eng/WebGIS_Provinces_Data/DongThap.geojson',
+      url: '/STARFARM_maps_Eng/WebGIS_Provinces_Data/DongThap.geojson',
       group: 'Legend',                         
       style: { fill: '#ffc412', fillOp: 0.4, stroke: '#ffc412', weight: 1 },
       label: 'NAME_2',
@@ -151,7 +151,7 @@ const CONFIG = {
     },
     {
       name: 'Tây Ninh',
-      url: 'D:/STARFARM_Me/WebGIS_Eng/WebGIS_Provinces_Data/TayNinh.geojson',
+      url: '/STARFARM_maps_Eng/WebGIS_Provinces_Data/TayNinh.geojson',
       group: 'Legend',                         
       style: { fill: '#ebaacc', fillOp: 0.4, stroke: '#ebaacc', weight: 1 },
       label: 'NAME_2',
@@ -159,7 +159,7 @@ const CONFIG = {
     },
     {
       name: 'Vĩnh Long',
-      url: 'D:/STARFARM_Me/WebGIS_Eng/WebGIS_Provinces_Data/VinhLong.geojson',
+      url: '/STARFARM_maps_Eng/WebGIS_Provinces_Data/VinhLong.geojson',
       group: 'Legend',                       
       style: { fill: '#bfda6e', fillOp: 0.4, stroke: '#bfda6e', weight: 1 },
       label: 'NAME_2',
@@ -167,7 +167,7 @@ const CONFIG = {
     },
     /*{
       name: '',
-      tiles: 'D:/STARFARM_Me/WebGIS_Eng/WebGIS_Provinces_Data/RiceDistribution/{z}/{x}/{y}.png',
+      tiles: '/STARFARM_maps_Eng/WebGIS_Provinces_Data/RiceDistribution/{z}/{x}/{y}.png',
       maxNativeZoom: 14,            // the Maximum zoom you chose in QGIS; closer zoom enlarges the tiles
       legend: [{ color: '#369121', label: 'Rice distribution in 2018-2024' }],
       style: { opacity: 0.9 }

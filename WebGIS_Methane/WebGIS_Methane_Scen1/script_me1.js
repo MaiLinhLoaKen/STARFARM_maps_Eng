@@ -63,7 +63,7 @@ const CONFIG = {
 
     {
       name: 'Country boundaries',                                 // <<< EDIT: your file
-      url: 'D:/STARFARM_Me/WebGIS_Eng/WebGIS_Methane_Data/VietNam_BienGioiQG.geojson',
+      url: '/STARFARM_maps_Eng/WebGIS_Methane_Data/VietNam_BienGioiQG.geojson',
       group: 'Legend',
       legendScale: 1,
       style: [
@@ -76,7 +76,7 @@ const CONFIG = {
     },
     {
       name: 'Province boundaries',                                // <<< EDIT: your file
-      url: 'D:/STARFARM_Me/WebGIS_Eng/WebGIS_Methane_Data/VietNam_TinhThanhLine_Bound_Simplified.json',
+      url: '/STARFARM_maps_Eng/WebGIS_Methane_Data/VietNam_TinhThanhLine_Bound_Simplified.json',
       group: 'Legend',
       minZoom: 7,
       style: [
@@ -86,14 +86,14 @@ const CONFIG = {
     },
     {
       name: 'Roads',
-      url: 'D:/STARFARM_Me/WebGIS_Eng/WebGIS_Methane_Data/DuongBo.geojson',
+      url: '/STARFARM_maps_Eng/WebGIS_Methane_Data/DuongBo.geojson',
       group: 'Legend',
       minZoom: 10,                                 // hide when zoomed out further than this
       style: { stroke: '#e31a1d33', weight: 1 }
     },
     {
       name: '',                                           // <<< EDIT: your commune polygons (clickable)
-      url: 'D:/STARFARM_Me/WebGIS_Eng/WebGIS_Methane_Data/ME_OfCommune_All_Simplified.json',
+      url: '/STARFARM_maps_Eng/WebGIS_Methane_Data/ME_OfCommune_All_Simplified.json',
       group: 'Legend',
       legend: false,
       style: { fill: '#00000000', fillOp: 0.4, stroke: '#0000001a', weight: 1 },
@@ -108,7 +108,7 @@ const CONFIG = {
     },
     {
       name: 'Methane emission (tonnes CH₄)',
-      tiles: 'D:/STARFARM_Me/WebGIS_Eng/WebGIS_Methane_Data/WebGIS_Methane_Data_Tile1/{z}/{x}/{y}.png',     // <<< your XYZ tiles folder
+      tiles: '/STARFARM_maps_Eng/WebGIS_Methane_Data/WebGIS_Methane_Data_Tile1/{z}/{x}/{y}.png',     // <<< your XYZ tiles folder
       maxNativeZoom: 14,                          // the Maximum zoom you chose in QGIS
       legendRamp: { ramp: 'Methane', low: 'Low', high: 'High' },
       style: { opacity: 0.9 }
