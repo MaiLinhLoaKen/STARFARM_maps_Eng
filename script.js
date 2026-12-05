@@ -544,6 +544,7 @@ function drag(e) {
 }
 sw.addEventListener("pointerdown", (e) => {
   if (sw.querySelector(".lm") && !e.target.closest(".bar")) return;
+  if (e.target.closest(".map-shield") && !e.target.closest(".bar")) return;   // first click only unlocks the map
   sw.setPointerCapture(e.pointerId);
   drag(e);
   sw.onpointermove = drag;
@@ -751,8 +752,8 @@ onProv(ks[ci]);
 onYear(stepEls[Math.max(curStep, 0)].dataset.y);
 
 /* Maps stay locked (page scrolls normally) until the viewer clicks / taps them. */
-["[data-img=overview]", "#pmap", "[data-img=salinity]", "#iimg"].forEach((sel) => {
-  const box = $(sel).parentElement,
+["[data-img=overview]", "#pmap", "[data-img=salinity]", "#iimg", "#sw"].forEach((sel) => {
+  const box = sel === "#sw" ? $(sel) : $(sel).parentElement,
     shield = document.createElement("div");
   shield.className = "map-shield";
   shield.innerHTML = "<span>Click to interact</span>";
