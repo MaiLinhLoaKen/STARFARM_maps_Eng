@@ -25,7 +25,7 @@
 const CONFIG = {
   title: '',   // browser tab + top-left of the map
   basemap: 'none',
-  view: { center: [10.0, 105.5], zoom: 8.25 },         // start view. Delete this line to zoom to the first vector layer
+  view: { center: [10.1, 105.5], zoom: 8.25 },         // start view. Delete this line to zoom to the first vector layer
   layerControl: false,                              // true = checkbox list so viewers can toggle layers
   legend: true,
   zoomControl: true,
