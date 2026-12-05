@@ -42,15 +42,22 @@ body{font:14px/1.4 "gill sans",system-ui,sans-serif;color:#1d2a27}
 
 /*Legends at the bottom, in a row*/
 @media (max-width: 760px) {
+  body { display: flex; flex-direction: column; }      /* map on top, legend bar below */
+  #map { flex: 1 1 auto; height: auto; min-height: 0; } /* map takes whatever space the bar leaves */
+
   #legend {
-    left: 8px; right: 8px; bottom: 8px;
-    max-height: 40%;
-    flex-direction: row; flex-wrap: wrap;   /* boxes side by side, wrapping if they don't fit */
-    align-items: flex-end;
-    gap: 6px;
+    position: static;                                   /* no longer floats over the map */
+    flex: 0 0 auto;
+    max-height: none; overflow: visible;
+    flex-direction: row; flex-wrap: wrap;               /* boxes side by side, wrap to a second row if needed */
+    align-items: flex-start;
+    gap: 6px 18px;
+    padding: 8px 12px;
+    background: #f4f1ea;                                /* bar colour: change to taste */
+    border-top: 1px solid #0003;
   }
-  .lg { min-width: 0; padding: 6px 8px; font-size: 11px; }
-  .lg > b { display: block; }                           /* title on its own line */
-  .lg > div { display: inline-block; margin-right: 10px; }   /* items inside a box in one row */
-  .leaflet-bottom { margin-bottom: var(--lg-h, 0px); }  /* lift scale bar, globe and attribution above it */
+  .lg { background: none; box-shadow: none; padding: 0; min-width: 0; font-size: 11px; }
+  .lg > b { display: block; margin-bottom: 2px; }       /* title above its items */
+  .lg > div:not(.rng) { display: inline-block; margin-right: 10px; }  /* items in one line */
+  .lg .bar { min-width: 120px; }                        /* keeps the colour ramp from shrinking */
 }
