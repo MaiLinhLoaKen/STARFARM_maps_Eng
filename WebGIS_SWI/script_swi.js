@@ -121,6 +121,7 @@ const CONFIG = {
       name: 'SWI Pct',
       url: '/STARFARM_maps_Eng/WebGIS_SWI_Data/SWI_Pct_Simplified.json',
       group: 'Legend',
+      legend: false,                                 // no legend box for this layer
       style: { fill: '#00000000', fillOp: 0.4, stroke: '#00000016', weight: 1 },
       label: 'NAME_2',
       popup: { tenXa: 'Commune Name', tenTinh: 'Province Name', Pct_Salt: 'Saltwater intrusion in 2016 (%)', Pct_2040: 'Saltwater intrusion in 2040 (%)' },   // property name : label shown
