@@ -1102,7 +1102,7 @@ footer .fund {
   position: absolute;
   z-index: 4;
   right: 12px;
-  top: 50px;
+  top: 12px;
   border: 0;
   border-radius: 8px;
   background: #fff;
@@ -1211,7 +1211,7 @@ footer .fund {
     font-size: 12px;
   }
   .map-expand {
-    top: 50px;    /* was 8px */
+    top: 8px;    /* was 8px */
     right: 8px;
     padding: 9px 11px;
     font-size: 13px;
@@ -1392,3 +1392,5 @@ footer .fund {
 @media (min-width: 600px) and (max-width: 999px) {
   .fig, .fig.map-view { aspect-ratio: 1/1 !important; }    /* tablets don't need quite as tall */
 }
+
+#sw .map-expand { top: 56px; }   /* same number as the Leaflet controls */
