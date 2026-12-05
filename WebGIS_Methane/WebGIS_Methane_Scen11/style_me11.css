@@ -39,3 +39,25 @@ body{font:14px/1.4 "gill sans",system-ui,sans-serif;color:#1d2a27}
 .leaflet-popup-content-wrapper {
   border-radius: 6px;
 }
+
+/* Mobile layout: map on top, legend bar below */
+@media (max-width: 760px) {
+  body { display: flex; flex-direction: column; }      /* map on top, legend bar below */
+  #map { flex: 1 1 auto; height: auto; min-height: 0; } /* map takes whatever space the bar leaves */
+
+  #legend {
+    position: static;                                   /* no longer floats over the map */
+    flex: 0 0 auto;
+    max-height: none; overflow: visible;
+    flex-direction: row; flex-wrap: wrap;               /* boxes side by side, wrap to a second row if needed */
+    align-items: flex-start;
+    gap: 6px 18px;
+    padding: 8px 12px;
+    background: #f4f1ea;                                /* bar colour: change to taste */
+    border-top: 1px solid #0003;
+  }
+  .lg { background: none; box-shadow: none; padding: 0; min-width: 0; font-size: 11px; }
+  .lg > b { display: block; margin-bottom: 2px; }       /* title above its items */
+  .lg > div:not(.rng) { display: inline-block; margin-right: 10px; }  /* items in one line */
+  .lg .bar { min-width: 120px; }                        /* keeps the colour ramp from shrinking */
+}

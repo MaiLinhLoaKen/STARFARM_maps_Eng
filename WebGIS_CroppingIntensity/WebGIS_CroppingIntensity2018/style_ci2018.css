@@ -40,7 +40,7 @@ body{font:14px/1.4 "gill sans",system-ui,sans-serif;color:#1d2a27}
   border-radius: 6px;
 }
 
-/*Legends at the bottom, in a row*/
+/* Mobile layout: map on top, legend bar below */
 @media (max-width: 760px) {
   body { display: flex; flex-direction: column; }      /* map on top, legend bar below */
   #map { flex: 1 1 auto; height: auto; min-height: 0; } /* map takes whatever space the bar leaves */
