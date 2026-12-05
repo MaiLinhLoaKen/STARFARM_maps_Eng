@@ -493,8 +493,9 @@ async function addGlobe(map, o) {                  // small 3D globe drawn with 
   if (CONFIG.countryLabels) addCountryLabels(map, CONFIG.countryLabels).catch(e => console.error(e));
   if (CONFIG.globe) addGlobe(map, CONFIG.globe).catch(e => console.error(e));
   if (CONFIG.legend) document.getElementById('legend').innerHTML = legendAll(ok.filter(([l]) => l.visible !== false).map(([l]) => l));
-  new ResizeObserver(() => map.invalidateSize()).observe(document.getElementById('map'));
-  map.invalidateSize();
+  const lg = document.getElementById('legend'),
+    syncLg = () => document.documentElement.style.setProperty('--lg-h', innerWidth <= 760 ? lg.offsetHeight + 12 + 'px' : '0px');
+  new ResizeObserver(syncLg).observe(lg); syncLg();
   new ResizeObserver(syncLg).observe(lg); syncLg();
   if (!v) { const first = ok.find(([l, ly]) => ly.getBounds && !l.gr); if (first) map.fitBounds(first[1].getBounds()); }
   if (failed.length) alert('Some layers could not load:\n' + failed.join('\n') + '\n\nIf you opened index.html by double-clicking, run a local server instead (see instructions).');
