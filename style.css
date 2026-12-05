@@ -1369,3 +1369,26 @@ footer .fund {
   border-radius: 999px;
   background: var(--accent);
 }
+/*Hide the first slide's background on smaller devices only*/
+@media (max-width: 999px) {
+  .crop.is-all .bg { display: none; }
+  .crop.is-all { grid-template-columns: 1fr; }  /* so the panel fills the width on tablets (600–999px) */
+}
+
+/*Make the Total Crop Surface carousel a bit shorter on desktop, so the next section can peek in from below*/
+@media (min-width: 1000px) {
+  .crop { min-height: 88vh; min-height: 88svh; padding-top: 60px; padding-bottom: 80px; }
+}
+
+/*Make the Total Crop Surface carousel taller on smaller screens, so the map + chart can be seen without scrolling*/
+#sw .fig { aspect-ratio: 16/12; }   /* taller; try 4/3 for even more */
+
+/*Taller placeholders on small devices, and legends at the bottom in a row*/
+@media (max-width: 999px) {
+  .fig, .fig.map-view { aspect-ratio: 4/5 !important; }   /* portrait-ish; try 1/1 or 3/4 */
+  .crop .bg { aspect-ratio: 4/5 !important; }              /* overrides line ~899 (4/3) */
+  #sw .fig { aspect-ratio: 4/5 !important; }               /* the methane swipe map */
+}
+@media (min-width: 600px) and (max-width: 999px) {
+  .fig, .fig.map-view { aspect-ratio: 1/1 !important; }    /* tablets don't need quite as tall */
+}

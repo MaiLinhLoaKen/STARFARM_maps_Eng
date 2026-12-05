@@ -367,6 +367,7 @@ function show(name) {
     ? "Map: selected province highlighted"
     : "Map: all provinces (add the link in IMG.province.all, script.js)";
   showMap($("#pmap").parentElement, IMG.province[p.m], 200);
+  document.querySelector(".crop").classList.toggle("is-all", !!p.stack);
   onProv(p.m);
   $("#svg").setAttribute("aria-label", p.stack ? "Share of total crop surface by province, 2018 to 2024" : "Crop surface 2018 to 2024");
   if (p.stack)
@@ -750,7 +751,7 @@ onProv(ks[ci]);
 onYear(stepEls[Math.max(curStep, 0)].dataset.y);
 
 /* Maps stay locked (page scrolls normally) until the viewer clicks / taps them. */
-["[data-img=overview]", "#pmap", "[data-img=salinity]"].forEach((sel) => {
+["[data-img=overview]", "#pmap", "[data-img=salinity]", "#iimg"].forEach((sel) => {
   const box = $(sel).parentElement,
     shield = document.createElement("div");
   shield.className = "map-shield";
