@@ -64,3 +64,8 @@ body{font:14px/1.4 "gill sans",system-ui,sans-serif;color:#1d2a27}
 
 /* Move the zoom buttons down so they don't overlap the title bar */
 .leaflet-top.leaflet-left { margin-top: 52px; }
+
+/*Bring the home button to the front when a popup is open*/
+@media (max-width: 760px) {
+  .pop-open .leaflet-bottom.leaflet-left { opacity: 0; transition: opacity .15s; }
+}

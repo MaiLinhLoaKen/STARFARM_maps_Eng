@@ -61,3 +61,8 @@ body{font:14px/1.4 "gill sans",system-ui,sans-serif;color:#1d2a27}
   .lg > div:not(.rng) { display: inline-block; margin-right: 10px; }  /* items in one line */
   .lg .bar { min-width: 120px; }                        /* keeps the colour ramp from shrinking */
 }
+
+/*Bring the home button to the front when a popup is open*/
+@media (max-width: 760px) {
+  .pop-open .leaflet-bottom.leaflet-left { opacity: 0; transition: opacity .15s; }
+}

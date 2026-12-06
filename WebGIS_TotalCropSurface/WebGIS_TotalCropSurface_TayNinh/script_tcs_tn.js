@@ -476,6 +476,8 @@ async function addGlobe(map, o) {                  // small 3D globe drawn with 
   ZS = zscale(map.getZoom());
   map.on('zoomend', () => { ZS = zscale(map.getZoom()); clearHL(); CONFIG.layers.forEach(l => l.groups && l.groups.forEach(({ gj, st }) => gj.setStyle(f => featStyle(st, f)))); });
   MAP = map; map.on('popupclose', clearHL);
+  map.on('popupopen', () => map.getContainer().classList.add('pop-open'));
+  map.on('popupclose', () => map.getContainer().classList.remove('pop-open'));
   map.on('click', e => { const h = rasterAt(e.latlng); if (h) map.openPopup(L.popup({ maxHeight: 260 }).setLatLng(e.latlng).setContent(h)); });
   const v = CONFIG.view; map.setView(v ? v.center : [16, 106], v ? v.zoom : 6);
     // Home button: back to the study area, under the + / - buttons
