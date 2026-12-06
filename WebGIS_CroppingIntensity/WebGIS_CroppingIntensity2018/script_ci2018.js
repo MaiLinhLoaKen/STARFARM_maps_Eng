@@ -31,7 +31,7 @@ const CONFIG = {
   zoomControl: true,
   minZoom: 5,
   globe: {
-    position: 'bottomleft', size: 150, sizesmall: 90, sizemedium: 120,
+    position: 'bottomleft', size: innerWidth < 600 ? 90 : innerWidth < 1000 ? 120 : 150,
     vector: {
         style: 'https://www.arcgis.com/sharing/rest/content/items/273bf8d5c8ac400183fc24e109d20bcf/resources/styles/root.json',
         tiles: 'https://basemaps.arcgis.com/arcgis/rest/services/World_Basemap_v2/VectorTileServer/tile/{z}/{y}/{x}.pbf'
@@ -450,6 +450,8 @@ async function addGlobe(map, o) {                  // small 3D globe drawn with 
   ZS = zscale(map.getZoom());
   map.on('zoomend', () => { ZS = zscale(map.getZoom()); clearHL(); CONFIG.layers.forEach(l => l.groups && l.groups.forEach(({ gj, st }) => gj.setStyle(f => featStyle(st, f)))); });
   MAP = map; map.on('popupclose', clearHL);
+  map.on('popupopen',  () => map.getContainer().classList.add('pop-open'));
+  map.on('popupclose', () => map.getContainer().classList.remove('pop-open'));
   map.on('click', e => { const h = rasterAt(e.latlng); if (h) map.openPopup(L.popup({ maxHeight: 260 }).setLatLng(e.latlng).setContent(h)); });
   const v = CONFIG.view, w = window.innerWidth,
     z = v ? (typeof v.zoom === 'object' ? (w < 600 ? v.zoom.phone : w < 1000 ? v.zoom.tablet : v.zoom.desktop) : v.zoom) : 6;
