@@ -69,7 +69,7 @@ const CONFIG = {
     },*/
     {
       name: 'Country boundaries',
-      url: '/STARFARM_maps_Eng/WebGIS_Provinces_Data/VietNam_BienGioiQG.geojson',
+      url: '/STARFARM_maps_Eng/WebGIS_Provinces_Data/VietNam_BienGioiQG_Simplified.json',
       group: 'Legend',                         // same group = one legend box
       legend: false,                                // hide legend for this layer
       legendScale: 1,                             // legend symbol size (1 = same as map, 0.8 = smaller)

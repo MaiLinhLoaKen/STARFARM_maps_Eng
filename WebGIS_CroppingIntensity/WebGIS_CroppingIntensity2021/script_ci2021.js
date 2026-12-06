@@ -63,7 +63,7 @@ const CONFIG = {
 
     {
       name: 'Country boundaries',                                 // <<< EDIT: your file
-      url: '/STARFARM_maps_Eng/WebGIS_Methane_Data/VietNam_BienGioiQG.geojson',
+      url: '/STARFARM_maps_Eng/WebGIS_CroppingIntensity_Data/VietNam_BienGioiQG_Simplified.json',
       group: 'Legend',
       legendScale: 1,
       style: [
