@@ -51,8 +51,8 @@ body{font:14px/1.4 "gill sans",system-ui,sans-serif;color:#1d2a27}
     max-height: none; overflow: visible;
     flex-direction: row; flex-wrap: wrap;               /* boxes side by side, wrap to a second row if needed */
     align-items: flex-start;
-    gap: 6px 18px;
-    padding: 8px 12px;
+    gap: 6px 15px;
+    padding: 8px 8px;
     background: #f4f1ea;                                /* bar colour: change to taste */
     border-top: 1px solid #0003;
   }

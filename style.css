@@ -1385,9 +1385,9 @@ footer .fund {
 
 /*Taller placeholders on small devices, and legends at the bottom in a row*/
 @media (max-width: 999px) {
-  .fig, .fig.map-view { aspect-ratio: 3/5 !important; }   /* portrait-ish; try 1/1 or 3/4 */
+  .fig, .fig.map-view { aspect-ratio: 3/4 !important; }   /* portrait-ish; try 1/1 or 3/4 */
   .crop .bg { aspect-ratio: 4/5 !important; }              /* overrides line ~899 (4/3) */
-  #sw .fig { aspect-ratio: 3/4 !important; }               /* the methane swipe map */
+  #sw .fig { aspect-ratio: 3/5 !important; }               /* the methane swipe map */
 }
 @media (min-width: 600px) and (max-width: 999px) {
   .fig, .fig.map-view { aspect-ratio: 1/1 !important; }    /* tablets don't need quite as tall */
