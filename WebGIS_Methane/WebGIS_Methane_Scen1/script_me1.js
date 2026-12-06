@@ -25,7 +25,7 @@
 const CONFIG = {
   title: '',   // browser tab + top-left of the map
   basemap: 'none',
-  view: { center: [10.1, 105.5], zoom: { phone: 7.25, tablet: 8, desktop: 8.25 } },
+  view: { center: [10.1, 105.5], zoom: { phone: 7.5, tablet: 8, desktop: 8.25 } },
   layerControl: false,                              // true = checkbox list so viewers can toggle layers
   legend: true,
   zoomControl: true,
