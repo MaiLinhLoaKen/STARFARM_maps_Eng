@@ -57,9 +57,10 @@ body{font:14px/1.4 "gill sans",system-ui,sans-serif;color:#1d2a27}
     border-top: 1px solid #0003;
   }
   .lg { background: none; box-shadow: none; padding: 0; min-width: 0; font-size: 11px; }
-  .lg > b { display: block; margin-bottom: 2px; }       /* title above its items */
-  .lg > div:not(.rng) { display: inline-block; margin-right: 10px; }  /* items in one line */
-  .lg .bar { min-width: 120px; }                        /* keeps the colour ramp from shrinking */
+  #legend .lg { flex: 1 1 100%; display: grid; grid-template-columns: 1fr 1fr; gap: 6px 12px; }
+  .lg > b { grid-column: 1 / -1; margin-bottom: 2px; }          /* "Legend" title across the full width */
+  .lg > div:nth-last-child(5) { grid-column: 1 / -1; }          /* "2040 Predicted Worst case Isoline" alone on its line */
+  .lg .bar { min-width: 120px; }
 }
 
 /*Bring the home button to the front when a popup is open*/
