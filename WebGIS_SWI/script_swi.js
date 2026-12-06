@@ -90,7 +90,8 @@ const CONFIG = {
     {
       name: 'Country boundaries',
       url: '/STARFARM_maps_Eng/WebGIS_SWI_Data/VietNam_BienGioiQG_Simplified.json',
-      group: 'Legend',                         // same group = one legend box
+      group: 'Legend',                            // same group = one legend box
+      legend: false,                              // no legend box for this layer
       legendScale: 1,                             // legend symbol size (1 = same as map, 0.8 = smaller)
       style: [                                    // I-beam + dot, pattern repeats every 18 px. Size stays the same at every zoom level.
         { stroke: '#f78fa0', weight: 3, strokeOp: 0.8 },                                // pink halo
@@ -104,6 +105,7 @@ const CONFIG = {
       name: 'Province boundaries',
       url: '/STARFARM_maps_Eng/WebGIS_SWI_Data/VietNam_TinhThanhLine_Bound_Simplified.json',
       group: 'Legend',
+      legend: false,                                 // no legend box for this layer
       minZoom: 7,                                 // hide when zoomed out further than this
       style: [
         { stroke: '#3d3d3d5c', weight: 1, dash: '14 12', cap: 'butt' },              // long dash
@@ -114,6 +116,7 @@ const CONFIG = {
       name: 'Roads',
       url: '/STARFARM_maps_Eng/WebGIS_Methane_Data/DuongBo.geojson',
       group: 'Legend',
+      legend: false,                                 // no legend box for this layer
       minZoom: 10,                                 // hide when zoomed out further than this
       style: { stroke: '#e31a1d33', weight: 1 }
     },

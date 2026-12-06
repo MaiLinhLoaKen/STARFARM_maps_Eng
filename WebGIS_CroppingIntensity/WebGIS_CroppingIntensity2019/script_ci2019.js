@@ -65,6 +65,7 @@ const CONFIG = {
       name: 'Country boundaries',                                 // <<< EDIT: your file
       url: '/STARFARM_maps_Eng/WebGIS_CroppingIntensity_Data/VietNam_BienGioiQG_Simplified.json',
       group: 'Legend',
+      legend: false,                                 // no legend box for this layer
       legendScale: 1,
       style: [
         { stroke: '#f78fa0', weight: 3, strokeOp: 0.8 },
@@ -78,6 +79,7 @@ const CONFIG = {
       name: 'Province boundaries',                                // <<< EDIT: your file
       url: '/STARFARM_maps_Eng/WebGIS_CroppingIntensity_Data/VietNam_TinhThanhLine_Bound_Simplified.json',
       group: 'Legend',
+      legend: false,                                 // no legend box for this layer
       minZoom: 7,
       style: [
         { stroke: '#3d3d3d5c', weight: 1, dash: '14 12', cap: 'butt' },
@@ -88,6 +90,7 @@ const CONFIG = {
       name: 'Roads',
       url: '/STARFARM_maps_Eng/WebGIS_Methane_Data/DuongBo.geojson',
       group: 'Legend',
+      legend: false,                                 // no legend box for this layer
       minZoom: 10,                                 // hide when zoomed out further than this
       style: { stroke: '#e31a1d33', weight: 1 }
     },
