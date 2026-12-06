@@ -9,7 +9,7 @@ const IMG = {
   nextBg: "/STARFARM_maps_Eng/StoryMap_Photo/sen_flower_pattern.jpg",
   farmer: "/STARFARM_maps_Eng/StoryMap_Photo/TrongLua6.png", // Farmer picture
   logos: "/STARFARM_maps_Eng/StoryMap_Photo/logos_row (1).png", // Logos picture
-  overview: "/STARFARM_maps_Eng/WebGIS_Provinces/index.html", // Vietnam Mekong Delta map
+  overview: "/STARFARM_maps_Eng/WebGIS_Provinces/index_province.html", // Vietnam Mekong Delta map
   province: {
     all: "/STARFARM_maps_Eng/StoryMap_Photo/Lua_pattern copy.jpg", // "All provinces" slide (first slide): paste the map link between the quotes
     angiang:
