@@ -24,7 +24,8 @@
 const CONFIG = {
   title: '',   // shown in the browser tab and top-left of the map
   basemap: 'none',            // 'light' | 'dark' | 'osm' | 'sat' | 'topo' | 'none'
-  view: { center: [11, 105.8], zoom: { phone: 7.5, tablet: 8, desktop: 9.25 } },   // or delete this line to zoom to the first vector layer
+  view: { center: [11, 105.5], zoom: 9.25,
+        phone: { center: [11, 105.8], zoom: 7.5 } },     // or delete this line to zoom to the first vector layer
   layerControl: false,     // checkbox list so viewers can toggle layers
   legend: true,
   zoomControl: true,
