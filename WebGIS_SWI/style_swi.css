@@ -55,6 +55,7 @@ body{font:14px/1.4 "gill sans",system-ui,sans-serif;color:#1d2a27}
     padding: 8px 8px;
     background: #f4f1ea;                                /* bar colour: change to taste */
     border-top: 1px solid #0003;
+    font-size: 12px,
   }
   .lg { background: none; box-shadow: none; padding: 0; min-width: 0; font-size: 11px; }
   #legend .lg { flex: 1 1 100%; display: grid; grid-template-columns: 1fr 1fr; gap: 6px 12px; }
