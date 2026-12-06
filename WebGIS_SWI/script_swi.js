@@ -30,7 +30,7 @@ const CONFIG = {
   zoomControl: true,
   minZoom: 5,                                    
   globe: {
-  position: 'bottomleft', size: 150,
+  position: 'bottomleft', size: 150, sizesmall: 90, sizemedium: 120,
   vector: {
     style: 'https://www.arcgis.com/sharing/rest/content/items/273bf8d5c8ac400183fc24e109d20bcf/resources/styles/root.json',
     tiles: 'https://basemaps.arcgis.com/arcgis/rest/services/World_Basemap_v2/VectorTileServer/tile/{z}/{y}/{x}.pbf'
