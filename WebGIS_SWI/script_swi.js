@@ -24,7 +24,6 @@
 const CONFIG = {
   title: '',   // shown in the browser tab and top-left of the map
   basemap: 'none',            // 'light' | 'dark' | 'osm' | 'sat' | 'topo' | 'none'
-  view: { center: [10.1, 105.3], zoom: { phone: 7, tablet: 8, desktop: 8 } },
   view: { center: [10.1, 105.3], zoom: 8,
         phone: { center: [9.5, 105.3], zoom: 6.5 },
         tablet: { center: [10.1, 105.3], zoom: 8 }
