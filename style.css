@@ -1331,6 +1331,7 @@ footer .fund {
 .map-view:fullscreen,
 .map-view.is-full { width: 100vw; height: 100vh; aspect-ratio: auto !important; border-radius: 0; background: var(--bg); }
 .map-view.is-full { position: fixed; inset: 0; z-index: 100; }
+.side .sticky:has(.map-view.is-full) { z-index: 200; }
 .map-view:fullscreen .fig,
 .map-view.is-full .fig { height: 100%; aspect-ratio: auto !important; }   /* the methane swipe maps */
 .map-view:fullscreen .map-shield,

@@ -480,9 +480,9 @@ async function addGlobe(map, o) {                  // small 3D globe drawn with 
   map.on('popupopen',  () => map.getContainer().classList.add('pop-open'));
   map.on('popupclose', () => map.getContainer().classList.remove('pop-open'));
   map.on('click', e => { const h = rasterAt(e.latlng); if (h) map.openPopup(L.popup({ maxHeight: 260 }).setLatLng(e.latlng).setContent(h)); });
-  const v = CONFIG.view, w = window.innerWidth,
-    z = v ? (typeof v.zoom === 'object' ? (w < 600 ? v.zoom.phone : w < 1000 ? v.zoom.tablet : v.zoom.desktop) : v.zoom) : 6;
-  map.setView(v ? v.center : [16, 106], z);
+  const v = CONFIG.view, w = window.innerWidth, ph = v && w < 600 && v.phone,
+    z = ph ? ph.zoom : v ? (typeof v.zoom === 'object' ? (w < 1000 ? v.zoom.tablet : v.zoom.desktop) : v.zoom) : 6;
+  map.setView(ph ? ph.center : v ? v.center : [16, 106], z);
     // Home button: back to the study area, under the + / - buttons
   const home = { center: map.getCenter(), zoom: map.getZoom() };
   const HomeControl = L.Control.extend({

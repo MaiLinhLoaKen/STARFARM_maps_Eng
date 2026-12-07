@@ -68,3 +68,10 @@ body{font:14px/1.4 "gill sans",system-ui,sans-serif;color:#1d2a27}
 @media (max-width: 760px) {
   .pop-open .leaflet-bottom.leaflet-left { opacity: 0; transition: opacity .15s; }
 }
+
+/* Saltwater Intrusion map: taller on phones and tablets only */
+@media (max-width: 999px) {
+  #salt figure .fig.map-view {
+    aspect-ratio: 3/5 !important;   /* 3/5 = tall, 1/2 = very tall */
+  }
+}
