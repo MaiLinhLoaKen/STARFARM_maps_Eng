@@ -21,7 +21,18 @@
 
 <!-- TIENG VIET BUTTON -->
 <section id="about" style="max-width:1360px">
-<p class="lang-switch"><a class="pill" href="https://mailinhloaken.github.io/STARFARM_maps_Vie/">Tiếng Việt</a></p>
+<div class="lang-switch">
+  <button class="pill share-btn" type="button" id="shareBtn" aria-haspopup="dialog" aria-expanded="false" aria-label="Share this story">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 10.5l6.8-4M8.6 13.5l6.8 4"/></svg>
+  </button>
+  <a class="pill" href="https://mailinhloaken.github.io/STARFARM_maps_Vie/">Tiếng Việt</a>
+
+  <div class="share-box" id="shareBox" role="dialog" aria-label="Share this story" hidden>
+    <img class="share-qr" data-img="qr" alt="QR code to open this story">
+    <input class="share-link" id="shareLink" type="text" readonly aria-label="Link to this story">
+    <button class="pill share-copy" id="copyLink" type="button">Copy link</button>
+  </div>
+</div>
 
 <!-- ABOUT STAR FARM -->
 <div class="about"><div class="art"><div class="ill" data-label="Illustration: farmer planting rice (assets/farmer1.png)" style="--ar:1.2"><img data-img="farmer" alt=""></div><div class="ill" data-label="Partner logos (assets/logos_row_padded.png)" style="--ar:5;margin-top:12px"><img data-img="logos" alt="Project partners: IRD, FAO, Can Tho University, CIRAD, DeSIRA, European Union"></div></div>

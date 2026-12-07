@@ -7,6 +7,7 @@
 const IMG = {
   cover: "/STARFARM_maps_Eng/StoryMap_Photo/bigpainting.png",
   nextBg: "/STARFARM_maps_Eng/StoryMap_Photo/sen_flower_pattern.jpg",
+  qr: "/STARFARM_maps_Eng/StoryMap_Photo/starfarm_maps_qr.png",   // QR code in the share box
   farmer: "/STARFARM_maps_Eng/StoryMap_Photo/TrongLua6.png", // Farmer picture
   logos: "/STARFARM_maps_Eng/StoryMap_Photo/logos_row (1).png", // Logos picture
   overview: "/STARFARM_maps_Eng/WebGIS_Provinces/index_province.html", // Vietnam Mekong Delta map
@@ -786,3 +787,40 @@ document.querySelectorAll(".map-view").forEach((box) => {
 addEventListener("keydown", (e) => {
   if (e.key === "Escape") document.querySelectorAll(".map-view.is-full").forEach((b) => b.classList.remove("is-full"));
 });
+
+/* ============================================================
+   SHARE BUTTON: box with QR code, link and "Copy link"
+   ============================================================ */
+const SHARE_URL = "";   // your website address, e.g. "https://my-site.com/story/"; leave "" to use the address of the page being viewed
+
+(function setupShare() {
+  const button = $("#shareBtn");
+  const box = $("#shareBox");
+  const input = $("#shareLink");
+  const copy = $("#copyLink");
+  if (!button || !box) return;
+
+  input.value = SHARE_URL || location.href.split("#")[0];
+
+  const setOpen = (open) => {
+    box.hidden = !open;
+    button.setAttribute("aria-expanded", open);
+  };
+
+  button.addEventListener("click", () => setOpen(box.hidden));                 // open or close
+  document.addEventListener("click", (e) => {                                   // click outside closes it
+    if (!box.hidden && !box.contains(e.target) && !button.contains(e.target)) setOpen(false);
+  });
+  addEventListener("keydown", (e) => { if (e.key === "Escape") setOpen(false); });
+
+  copy.addEventListener("click", async () => {
+    try {
+      await navigator.clipboard.writeText(input.value);
+    } catch {                                                                   // older browsers, or a page that is not https
+      input.select();
+      document.execCommand("copy");
+    }
+    copy.textContent = "Copied!";
+    setTimeout(() => { copy.textContent = "Copy link"; }, 1600);
+  });
+})();
