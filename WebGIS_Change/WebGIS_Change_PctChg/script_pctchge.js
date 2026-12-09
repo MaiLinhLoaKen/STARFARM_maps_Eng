@@ -116,7 +116,7 @@ const CONFIG = {
       name: 'Roads',
       url: '/STARFARM_maps_Eng/WebGIS_Provinces_Data/DuongBo.geojson',
       group: 'Legend',
-      lengend: false,
+      legend: false,
       minZoom: 10,                                 // hide when zoomed out further than this
       style: { stroke: '#e31a1d33', weight: 1 }
     },
@@ -137,7 +137,7 @@ const CONFIG = {
     {
       name: '10 - 20',
       url: '/STARFARM_maps_Eng/WebGIS_Change_Data/WebGIS_Change_Data_PctChg/PctChg_10_20.geojson',
-      group: 'Legend',                        
+      group: 'Percent Change (%)',                        
       style: { fill: '#369121cc', fillOp: 0.4, stroke: '#2d791ccc', weight: 1 },
       label: 'NAME_2',
       popup: {                                                    // <<< EDIT: property name in your file : label shown to viewers
@@ -150,7 +150,7 @@ const CONFIG = {
     {
       name: '0 - 10',
       url: '/STARFARM_maps_Eng/WebGIS_Change_Data/WebGIS_Change_Data_PctChg/PctChg_0_10.geojson',
-      group: 'Legend',                        
+      group: 'Percent Change (%)',                        
       style: { fill: '#36912173', fillOp: 0.4, stroke: '#2b781a73', weight: 1 },
       label: 'NAME_2',
       popup: {                                                    // <<< EDIT: property name in your file : label shown to viewers
@@ -163,7 +163,7 @@ const CONFIG = {
     {
       name: '-10 - 0',
       url: '/STARFARM_maps_Eng/WebGIS_Change_Data/WebGIS_Change_Data_PctChg/PctChg_n10_0.geojson',
-      group: 'Legend',                        
+      group: 'Percent Change (%)',                        
       style: { fill: '#ff910017', fillOp: 0.4, stroke: '#dc7e0217', weight: 1 },
       label: 'NAME_2',
       popup: {                                                    // <<< EDIT: property name in your file : label shown to viewers
@@ -176,7 +176,7 @@ const CONFIG = {
     {
       name: '-20 - -10',
       url: '/STARFARM_maps_Eng/WebGIS_Change_Data/WebGIS_Change_Data_PctChg/PctChg_n20_n10.geojson',
-      group: 'Legend',                         
+      group: 'Percent Change (%)',                         
       style: { fill: '#ff910040', fillOp: 0.4, stroke: '#db7d0240', weight: 1 },
       label: 'NAME_2',
       popup: {                                                    // <<< EDIT: property name in your file : label shown to viewers
@@ -189,7 +189,7 @@ const CONFIG = {
     {
       name: '-30 - -20',
       url: '/STARFARM_maps_Eng/WebGIS_Change_Data/WebGIS_Change_Data_PctChg/PctChg_n30_n20.geojson',
-      group: 'Legend',                         
+      group: 'Percent Change (%)',                         
       style: { fill: '#ff910081', fillOp: 0.4, stroke: '#dc7e0481', weight: 1 },
       label: 'NAME_2',
       popup: {                                                    // <<< EDIT: property name in your file : label shown to viewers
@@ -202,7 +202,7 @@ const CONFIG = {
     {
       name: '-40 - -30',
       url: '/STARFARM_maps_Eng/WebGIS_Change_Data/WebGIS_Change_Data_PctChg/PctChg_n40_n30.geojson',
-      group: 'Legend',                         
+      group: 'Percent Change (%)',                         
       style: { fill: '#ff9100c5', fillOp: 0.4, stroke: '#e28305c5', weight: 1 },
       label: 'NAME_2',
       popup: {                                                    // <<< EDIT: property name in your file : label shown to viewers
@@ -215,7 +215,7 @@ const CONFIG = {
     {
       name: '-50 - -40',
       url: '/STARFARM_maps_Eng/WebGIS_Change_Data/WebGIS_Change_Data_PctChg/PctChg_n50_n40.geojson',
-      group: 'Legend',                       
+      group: 'Percent Change (%)',                       
       style: { fill: '#ff9100ec', fillOp: 0.4, stroke: '#e48509ec', weight: 1 },
       label: 'NAME_2',
       popup: {                                                    // <<< EDIT: property name in your file : label shown to viewers
@@ -228,7 +228,7 @@ const CONFIG = {
     {
       name: '-60 - -50',
       url: '/STARFARM_maps_Eng/WebGIS_Change_Data/WebGIS_Change_Data_PctChg/PctChg_n60_n50.geojson',
-      group: 'Legend',                       
+      group: 'Percent Change (%)',                       
       style: { fill: '#ff000066', fillOp: 0.4, stroke: '#e3040466', weight: 1 },
       label: 'NAME_2',
       popup: {                                                    // <<< EDIT: property name in your file : label shown to viewers
@@ -241,7 +241,7 @@ const CONFIG = {
     {
       name: '-70 - -60',
       url: '/STARFARM_maps_Eng/WebGIS_Change_Data/WebGIS_Change_Data_PctChg/PctChg_n70_n60.geojson',
-      group: 'Legend',                       
+      group: 'Percent Change (%)',                       
       style: { fill: '#ff000087', fillOp: 0.4, stroke: '#e5060687', weight: 1 },
       label: 'NAME_2',
       popup: {                                                    // <<< EDIT: property name in your file : label shown to viewers
@@ -254,7 +254,7 @@ const CONFIG = {
     {
       name: '-80 - -70',
       url: '/STARFARM_maps_Eng/WebGIS_Change_Data/WebGIS_Change_Data_PctChg/PctChg_n80_n70.geojson',
-      group: 'Legend',                       
+      group: 'Percent Change (%)',                       
       style: { fill: '#ff0000a9', fillOp: 0.4, stroke: 'rgba(230, 8, 8, 0.53)', weight: 1 },
       label: 'NAME_2',
       popup: {                                                    // <<< EDIT: property name in your file : label shown to viewers
@@ -267,7 +267,7 @@ const CONFIG = {
     {
       name: '-90 - -80',
       url: '/STARFARM_maps_Eng/WebGIS_Change_Data/WebGIS_Change_Data_PctChg/PctChg_n90_n80.geojson',
-      group: 'Legend',                       
+      group: 'Percent Change (%)',                       
       style: { fill: '#ff0000cb', fillOp: 0.4, stroke: '#ea0606cb', weight: 1 },
       label: 'NAME_2',
       popup: {                                                    // <<< EDIT: property name in your file : label shown to viewers
@@ -280,7 +280,7 @@ const CONFIG = {
     {
       name: '-100 - -90',
       url: '/STARFARM_maps_Eng/WebGIS_Change_Data/WebGIS_Change_Data_PctChg/PctChg_n100_n90.geojson',
-      group: 'Legend',                       
+      group: 'Percent Change (%)',                       
       style: { fill: '#ff0000', fillOp: 0.4, stroke: '#da0808', weight: 1 },
       label: 'NAME_2',
       popup: {                                                    // <<< EDIT: property name in your file : label shown to viewers
