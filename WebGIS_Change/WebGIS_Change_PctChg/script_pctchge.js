@@ -138,7 +138,7 @@ const CONFIG = {
       name: '10 - 20',
       url: '/STARFARM_maps_Eng/WebGIS_Change_Data/WebGIS_Change_Data_PctChg/PctChg_10_20.geojson',
       group: 'Legend',                        
-      style: { fill: '#f5eb1a', fillOp: 0.4, stroke: '#f5eb1a', weight: 1 },
+      style: { fill: '#369121cc', fillOp: 0.4, stroke: '#f5eb1a', weight: 1 },
       label: 'NAME_2',
       popup: {                                                    // <<< EDIT: property name in your file : label shown to viewers
         tenXa: 'Commune',
@@ -151,7 +151,7 @@ const CONFIG = {
       name: '0 - 10',
       url: '/STARFARM_maps_Eng/WebGIS_Change_Data/WebGIS_Change_Data_PctChg/PctChg_0_10.geojson',
       group: 'Legend',                        
-      style: { fill: '#a9deea', fillOp: 0.4, stroke: '#a9deea', weight: 1 },
+      style: { fill: '#36912173', fillOp: 0.4, stroke: '#a9deea', weight: 1 },
       label: 'NAME_2',
       popup: {                                                    // <<< EDIT: property name in your file : label shown to viewers
         tenXa: 'Commune',
@@ -164,7 +164,7 @@ const CONFIG = {
       name: '-10 - 0',
       url: '/STARFARM_maps_Eng/WebGIS_Change_Data/WebGIS_Change_Data_PctChg/PctChg_n10_0.geojson',
       group: 'Legend',                        
-      style: { fill: '#f2e08f', fillOp: 0.4, stroke: '#f2e08f', weight: 1 },
+      style: { fill: '#ff910017', fillOp: 0.4, stroke: '#f2e08f', weight: 1 },
       label: 'NAME_2',
       popup: {                                                    // <<< EDIT: property name in your file : label shown to viewers
         tenXa: 'Commune',
