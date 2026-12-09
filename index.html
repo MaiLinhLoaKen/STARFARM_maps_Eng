@@ -128,11 +128,21 @@
 </section>
 
 <!--CHANGES-->
-<section id="changes" class="rule-top"></section>
+<section id="changes" class="rule-top">
 <hr class="rule"><h2>Changes in Cultivation Practices</h2>
-<div class="duo r"><div></div>
 <p>From 2018 to 2024, many communes have shifted from cultivating rice to other crops and aquaculture. These other crops can withstand higher salinity levels, such as fruit trees (coconut, mango, guava) and aquaculture (shrimp farming). These changes can be throughout the whole commune or partially. The shift in cultivation practices has significant implications for both agricultural productivity and environmental sustainability.</p>
-
+<div class="tabs" id="chgTabs" role="group" aria-label="Change map">
+  <button type="button" data-view="pctchg" aria-pressed="true">Percent Change</button>
+  <button type="button" data-view="plantareachg" aria-pressed="false">Plant Area Change</button>
+</div>
+<figure style="margin:0">
+  <div class="fig map-view" id="chgmap" data-label="Web map: changes in cultivation practices">
+    <iframe data-img="pctchg" class="chg-on" title="Percent Change map" loading="lazy"></iframe>
+    <iframe data-img="plantareachg" title="Plant Area Change map" loading="lazy"></iframe>
+  </div>
+  <figcaption id="chgcap">Percent Change in cultivation practices, 2018–2024</figcaption>
+</figure>
+</section>
 
 <!-- METHANE EMISSION -->
 <section id="methane" class="rule-top">
@@ -169,7 +179,7 @@
 <div class="duo fishing"><div>
   <div class="ill" data-label="Illustration: fishing boat (assets/boat-fishing.png)" style="--ar:1.6"><img data-img="boatFishing" alt=""></div>
 <p>The <b>salinity lines make the risk visible in advance</b>. The 2016 line marks land that is already affected; the 2040 worst-case line marks land that is not yet affected but could be, if warming continues, protective gates are removed, and the ground keeps sinking. Communes between the two lines are the ones to plan for now.</p>
-<p><b>Rice grown under permanent flooding releases the most methane</b>, and in a delta that’s already losing ground to salt and running short of fresh water, that’s a second pressure the region can’t easily absorb. The fix for both problems is the same one: <b>Alternate Wetting and Drying (AWD), applied under the One-Million Hectare Rice (OMHR) framework, removes the methane hot spot while producing the same amount of rice and using less water</b>. The method that cuts emissions is also the method that helps farms survive.</p></div>
+<p><b>Rice grown under permanent flooding releases the most methane</b>, and in a delta that’s already losing ground to salt and running short of fresh water, that’s a second pressure the region can’t easily absorb. The fix for both problems is the same one: <b>Alternate Wetting and Drying (AWD), applied under the One-Million Hectare Rice (OMHR) framework, removes the methane hot spot while producing the same amount of rice and using less water</b>. The method that cuts emissions is also the method that helps farms survive.</p></div></div>
 </section>
 <div class="next" id="next"><div class="nin"><h2>The Next Chapter</h2>
 <p>Everything above has already occurred. But what happens if nothing changes, how much profit will farmers lose to climate crisis unless there is a shift, where should AWD/OMHR be prioritized, etc? Those are the questions STAR FARM is built to answer.</p>
@@ -185,7 +195,6 @@
 <table class="cred"><tr><th>Data</th><td>VietSCO, CESBIO, GlobEO</td></tr><tr><th>Content</th><td>ACROSS</td></tr></table></div></div></footer>
 
 <div id="lb" hidden role="dialog" aria-modal="true"><div class="box"><button id="lbx" aria-label="Close">×</button><h3 id="lbt"></h3><div id="lbs"></div></div></div>
-</div>
 
 <!-- <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script> -->
 <script src="script.js" defer></script>

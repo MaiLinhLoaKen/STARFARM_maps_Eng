@@ -755,7 +755,7 @@ onProv(ks[ci]);
 onYear(stepEls[Math.max(curStep, 0)].dataset.y);
 
 /* Maps stay locked (page scrolls normally) until the viewer clicks / taps them. */
-["[data-img=overview]", "#pmap", "[data-img=salinity]", "#iimg", "#sw"].forEach((sel) => {
+["[data-img=overview]", "#pmap", "[data-img=salinity]", "[data-img=pctchg]", "#iimg", "#sw"].forEach((sel) => {
   const box = sel === "#sw" ? $(sel) : $(sel).parentElement,
     shield = document.createElement("div");
   shield.className = "map-shield";
@@ -824,5 +824,20 @@ const SHARE_URL = "";   // your website address, e.g. "https://my-site.com/story
     }
     copy.textContent = "Copied!";
     setTimeout(() => { copy.textContent = "Copy link"; }, 1600);
+  });
+})();
+
+/* ============================================================
+   CHANGES IN CULTIVATION PRACTICES: Percent Change / Plant Area Change buttons
+   ============================================================ */
+(function setupChangeTabs() {
+  const group = $("#chgTabs"), box = $("#chgmap"), cap = $("#chgcap");
+  if (!group || !box) return;
+  group.addEventListener("click", (e) => {
+    const b = e.target.closest("button[data-view]");
+    if (!b) return;
+    group.querySelectorAll("button").forEach((x) => x.setAttribute("aria-pressed", x === b));
+    box.querySelectorAll("iframe").forEach((f) => f.classList.toggle("chg-on", f.dataset.img === b.dataset.view));
+    cap.textContent = b.textContent + " in cultivation practices, 2018–2024";
   });
 })();

@@ -1462,3 +1462,11 @@ footer .fund {
   cursor: pointer;
   font-family: inherit;
 }
+
+/* ============================================================
+   CHANGES IN CULTIVATION PRACTICES: map switched by buttons
+   ============================================================ */
+#chgmap iframe { opacity: 0; pointer-events: none; z-index: 0; }
+#chgmap iframe.chg-on { opacity: 1; pointer-events: auto; z-index: 1; transition: opacity .3s ease; }
+#chgmap .map-shield { z-index: 2; }
+#chgmap .map-expand { z-index: 4; }
