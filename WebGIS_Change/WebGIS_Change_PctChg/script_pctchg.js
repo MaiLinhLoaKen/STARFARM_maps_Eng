@@ -77,7 +77,7 @@ const CONFIG = {
       },
       only: 'labels',
       clip: 'vietnam',                            // everything outside Vietnam is hidden (or a GeoJSON polygon file path)
-      labels: true,
+      labels: false,             // false = hide the style's own labels (use the Labels layer instead)
       labelsHide: ['country', 'ocean|sea|marine|gulf|bay', 'road|highway|shield|poi|business|retail|hotel|restaurant'],
       style: { opacity: 0.6 }
     },
@@ -89,7 +89,7 @@ const CONFIG = {
     },*/
     {
       name: 'Country boundaries',
-      url: '/STARFARM_maps_Eng/WebGIS_Provinces_Data/VietNam_BienGioiQG_Simplified.json',
+      url: "/STARFARM_maps_Eng/WebGIS_Change_Data/WebGIS_Change_Data_PctChg/VietNam_BienGioiQG_Simplified.json",
       group: 'Legend',                         // same group = one legend box
       legend: false,
       legendScale: 1,                             // legend symbol size (1 = same as map, 0.8 = smaller)
@@ -103,7 +103,7 @@ const CONFIG = {
     },
     {
       name: 'Province boundaries',
-      url: '/STARFARM_maps_Eng/WebGIS_Provinces_Data/VietNam_TinhThanhLine_Bound_Simplified.json',
+      url: '/STARFARM_maps_Eng/WebGIS_Change_Data/WebGIS_Change_Data_PctChg/VietNam_TinhThanhLine_Bound_Simplified.json',
       group: 'Legend',
       legend: false,
       minZoom: 7,                                 // hide when zoomed out further than this
@@ -114,7 +114,7 @@ const CONFIG = {
     },
     {
       name: 'Roads',
-      url: '/STARFARM_maps_Eng/WebGIS_Provinces_Data/DuongBo.geojson',
+      url: '/STARFARM_maps_Eng/WebGIS_Change_Data/WebGIS_Change_Data_PctChg/DuongBo.geojson',
       group: 'Legend',
       legend: false,
       minZoom: 10,                                 // hide when zoomed out further than this
@@ -122,14 +122,14 @@ const CONFIG = {
     },
     {
       name: '2016 Observed Isoline',
-      url: '/STARFARM_maps_Eng/WebGIS_SWI_Data/ObservedIsoline.geojson',
+      url: '/STARFARM_maps_Eng/WebGIS_Change_Data/WebGIS_Change_Data_PctChg/ObservedIsoline.geojson',
       group: 'Legend',
       minZoom: 10,                                 // hide when zoomed out further than this
       style: { stroke: '#ff7f00', weight: 1.75 }
     },
     {
       name: '2040 Predicted Worst case Isoline',
-      url: '/STARFARM_maps_Eng/WebGIS_SWI_Data/WorstcaseIsoline.geojson',
+      url: '/STARFARM_maps_Eng/WebGIS_Change_Data/WebGIS_Change_Data_PctChg/WorstcaseIsoline.geojson',
       group: 'Legend',
       minZoom: 10,                                 // hide when zoomed out further than this
       style: { stroke: '#e31a1c', weight: 1.75 }
@@ -138,12 +138,12 @@ const CONFIG = {
       name: '10 - 20',
       url: '/STARFARM_maps_Eng/WebGIS_Change_Data/WebGIS_Change_Data_PctChg/PctChg_10_20.geojson',
       group: 'Percent Change (%)',                        
-      style: { fill: '#369121cc', fillOp: 0.4, stroke: '#2d791ccc', weight: 1 },
-      label: 'NAME_2',
+      style: { fill: '#369121e8', fillOp: 0.9, stroke: '#7979791a', weight: 1 },                             // true = layer is not shown on the map but still in the legend
+      // label: 'NAME_2',
       popup: {                                                    // <<< EDIT: property name in your file : label shown to viewers
         tenXa: 'Commune',
         tenTinh: 'Province',
-        _pctchgmean: 'Percent change (2018-2024)',
+        _pctchgmean: 'Percent change (%)',
       },
       highlight: { fill: '#fe85fec3', fillOp: 0.45, stroke: '#fe85fec3', weight: 2 }   // colour of the selected commune   
     },
@@ -151,138 +151,151 @@ const CONFIG = {
       name: '0 - 10',
       url: '/STARFARM_maps_Eng/WebGIS_Change_Data/WebGIS_Change_Data_PctChg/PctChg_0_10.geojson',
       group: 'Percent Change (%)',                        
-      style: { fill: '#36912173', fillOp: 0.4, stroke: '#2b781a73', weight: 1 },
-      label: 'NAME_2',
+      style: { fill: '#36912185', fillOp: 0.9, stroke: '#7979791a', weight: 1 },                             // true = layer is not shown on the map but still in the legend
+      // label: 'NAME_2',
       popup: {                                                    // <<< EDIT: property name in your file : label shown to viewers
         tenXa: 'Commune',
         tenTinh: 'Province',
-        _pctchgmean: 'Percent change (2018-2024)',
+        _pctchgmean: 'Percent change (%)',
       },
       highlight: { fill: '#fe85fec3', fillOp: 0.45, stroke: '#fe85fec3', weight: 2 }   // colour of the selected commune   
     },
     {
-      name: '-10 - 0',
+      name: 'No rice communes',
+      url: '/STARFARM_maps_Eng/WebGIS_Change_Data/WebGIS_Change_Data_PctChg/PctChg_NoRice.geojson',
+      group: 'Percent Change (%)',                        
+      style: { fill: '#92929211', fillOp: 0.9, stroke: '#7979791a', weight: 1 },                             // true = layer is not shown on the map but still in the legend
+      label: 'NAME_2',
+      popup: {                                                    // <<< EDIT: property name in your file : label shown to viewers
+        tenXa: 'Commune',
+        tenTinh: 'Province',
+        _pctchgmean: 'Percent change (%)',
+      },
+      highlight: { fill: '#fe85fec3', fillOp: 0.45, stroke: '#fe85fec3', weight: 2 }   // colour of the selected commune   
+    },    
+    {
+      name: '0 - -10',
       url: '/STARFARM_maps_Eng/WebGIS_Change_Data/WebGIS_Change_Data_PctChg/PctChg_n10_0.geojson',
       group: 'Percent Change (%)',                        
-      style: { fill: '#ff910017', fillOp: 0.4, stroke: '#dc7e0217', weight: 1 },
-      label: 'NAME_2',
+      style: { fill: '#fef0d9', fillOp: 0.9, stroke: '#7979791a', weight: 1 },
+      // label: 'NAME_2',
       popup: {                                                    // <<< EDIT: property name in your file : label shown to viewers
         tenXa: 'Commune',
         tenTinh: 'Province',
-        _pctchgmean: 'Percent change (2018-2024)',
+        _pctchgmean: 'Percent change (%)',
       },
       highlight: { fill: '#fe85fec3', fillOp: 0.45, stroke: '#fe85fec3', weight: 2 }   // colour of the selected commune   
     },
     {
-      name: '-20 - -10',
+      name: '-10 - -20',
       url: '/STARFARM_maps_Eng/WebGIS_Change_Data/WebGIS_Change_Data_PctChg/PctChg_n20_n10.geojson',
       group: 'Percent Change (%)',                         
-      style: { fill: '#ff910040', fillOp: 0.4, stroke: '#db7d0240', weight: 1 },
-      label: 'NAME_2',
+      style: { fill: '#fee8c7', fillOp: 0.9, stroke: '#7979791a', weight: 1 },
+      // label: 'NAME_2',
       popup: {                                                    // <<< EDIT: property name in your file : label shown to viewers
         tenXa: 'Commune',
         tenTinh: 'Province',
-        _pctchgmean: 'Percent change (2018-2024)',
+        _pctchgmean: 'Percent change (%)',
       },
       highlight: { fill: '#fe85fec3', fillOp: 0.45, stroke: '#fe85fec3', weight: 2 }   // colour of the selected commune   
     },
     {
-      name: '-30 - -20',
+      name: '-20 - -30',
       url: '/STARFARM_maps_Eng/WebGIS_Change_Data/WebGIS_Change_Data_PctChg/PctChg_n30_n20.geojson',
       group: 'Percent Change (%)',                         
-      style: { fill: '#ff910081', fillOp: 0.4, stroke: '#dc7e0481', weight: 1 },
-      label: 'NAME_2',
+      style: { fill: '#fedeb2', fillOp: 0.9, stroke: '#7979791a', weight: 1 },
+      // label: 'NAME_2',
       popup: {                                                    // <<< EDIT: property name in your file : label shown to viewers
         tenXa: 'Commune',
         tenTinh: 'Province',
-        _pctchgmean: 'Percent change (2018-2024)',
+        _pctchgmean: 'Percent change (%)',
       },
       highlight: { fill: '#fe85fec3', fillOp: 0.45, stroke: '#fe85fec3', weight: 2 }   // colour of the selected commune   
     },
     {
-      name: '-40 - -30',
+      name: '-30 - -40',
       url: '/STARFARM_maps_Eng/WebGIS_Change_Data/WebGIS_Change_Data_PctChg/PctChg_n40_n30.geojson',
       group: 'Percent Change (%)',                         
-      style: { fill: '#ff9100c5', fillOp: 0.4, stroke: '#e28305c5', weight: 1 },
-      label: 'NAME_2',
+      style: { fill: '#fdcc8a', fillOp: 0.9, stroke: '#7979791a', weight: 1 },
+      // label: 'NAME_2',
       popup: {                                                    // <<< EDIT: property name in your file : label shown to viewers
         tenXa: 'Commune',
         tenTinh: 'Province',
-        _pctchgmean: 'Percent change (2018-2024)',
+        _pctchgmean: 'Percent change (%)',
       },
       highlight: { fill: '#fe85fec3', fillOp: 0.45, stroke: '#fe85fec3', weight: 2 }   // colour of the selected commune   
     },
     {
-      name: '-50 - -40',
+      name: '-40 - -50',
       url: '/STARFARM_maps_Eng/WebGIS_Change_Data/WebGIS_Change_Data_PctChg/PctChg_n50_n40.geojson',
       group: 'Percent Change (%)',                       
-      style: { fill: '#ff9100ec', fillOp: 0.4, stroke: '#e48509ec', weight: 1 },
-      label: 'NAME_2',
+      style: { fill: '#fdad72', fillOp: 0.9, stroke: '#7979791a', weight: 1 },
+      // label: 'NAME_2',
       popup: {                                                    // <<< EDIT: property name in your file : label shown to viewers
         tenXa: 'Commune',
         tenTinh: 'Province',
-        _pctchgmean: 'Percent change (2018-2024)',
+        _pctchgmean: 'Percent change (%)',
       },
       highlight: { fill: '#fe85fec3', fillOp: 0.45, stroke: '#fe85fec3', weight: 2 }   // colour of the selected commune   
     },
     {
-      name: '-60 - -50',
+      name: '-50 - -60',
       url: '/STARFARM_maps_Eng/WebGIS_Change_Data/WebGIS_Change_Data_PctChg/PctChg_n60_n50.geojson',
       group: 'Percent Change (%)',                       
-      style: { fill: '#ff000066', fillOp: 0.4, stroke: '#e3040466', weight: 1 },
-      label: 'NAME_2',
+      style: { fill: '#fc8d59', fillOp: 0.9, stroke: '#7979791a', weight: 1 },
+      // label: 'NAME_2',
       popup: {                                                    // <<< EDIT: property name in your file : label shown to viewers
         tenXa: 'Commune',
         tenTinh: 'Province',
-        _pctchgmean: 'Percent change (2018-2024)',
+        _pctchgmean: 'Percent change (%)',
       },
       highlight: { fill: '#fe85fec3', fillOp: 0.45, stroke: '#fe85fec3', weight: 2 }   // colour of the selected commune   
     },
     {
-      name: '-70 - -60',
+      name: '-60 - -70',
       url: '/STARFARM_maps_Eng/WebGIS_Change_Data/WebGIS_Change_Data_PctChg/PctChg_n70_n60.geojson',
       group: 'Percent Change (%)',                       
-      style: { fill: '#ff000087', fillOp: 0.4, stroke: '#e5060687', weight: 1 },
-      label: 'NAME_2',
+      style: { fill: '#f17048', fillOp: 0.9, stroke: '#7979791a', weight: 1 },
+      // label: 'NAME_2',
       popup: {                                                    // <<< EDIT: property name in your file : label shown to viewers
         tenXa: 'Commune',
         tenTinh: 'Province',
-        _pctchgmean: 'Percent change (2018-2024)',
+        _pctchgmean: 'Percent change (%)',
       },
       highlight: { fill: '#fe85fec3', fillOp: 0.45, stroke: '#fe85fec3', weight: 2 }   // colour of the selected commune   
     },
     {
-      name: '-80 - -70',
+      name: '-70 - -80',
       url: '/STARFARM_maps_Eng/WebGIS_Change_Data/WebGIS_Change_Data_PctChg/PctChg_n80_n70.geojson',
       group: 'Percent Change (%)',                       
-      style: { fill: '#ff0000a9', fillOp: 0.4, stroke: 'rgba(230, 8, 8, 0.53)', weight: 1 },
-      label: 'NAME_2',
+      style: { fill: '#e34a33', fillOp: 0.9, stroke: '#7979791a', weight: 1 },
+      // label: 'NAME_2',
       popup: {                                                    // <<< EDIT: property name in your file : label shown to viewers
         tenXa: 'Commune',
         tenTinh: 'Province',
-        _pctchgmean: 'Percent change (2018-2024)',
+        _pctchgmean: 'Percent change (%)',
       },
       highlight: { fill: '#fe85fec3', fillOp: 0.45, stroke: '#fe85fec3', weight: 2 }   // colour of the selected commune   
     },
     {
-      name: '-90 - -80',
+      name: '-80 - -90',
       url: '/STARFARM_maps_Eng/WebGIS_Change_Data/WebGIS_Change_Data_PctChg/PctChg_n90_n80.geojson',
       group: 'Percent Change (%)',                       
-      style: { fill: '#ff0000cb', fillOp: 0.4, stroke: '#ea0606cb', weight: 1 },
-      label: 'NAME_2',
+      style: { fill: '#e34a33', fillOp: 0.9, stroke: '#7979791a', weight: 1 },
+      // label: 'NAME_2',
       popup: {                                                    // <<< EDIT: property name in your file : label shown to viewers
         tenXa: 'Commune',
         tenTinh: 'Province',
-        _pctchgmean: 'Percent change (2018-2024)',
+        _pctchgmean: 'Percent change (%)',
       },
       highlight: { fill: '#fe85fec3', fillOp: 0.45, stroke: '#fe85fec3', weight: 2 }   // colour of the selected commune   
     },
     {
-      name: '-100 - -90',
+      name: '-90 - -100',
       url: '/STARFARM_maps_Eng/WebGIS_Change_Data/WebGIS_Change_Data_PctChg/PctChg_n100_n90.geojson',
       group: 'Percent Change (%)',                       
-      style: { fill: '#ff0000', fillOp: 0.4, stroke: '#da0808', weight: 1 },
-      label: 'NAME_2',
+      style: { fill: '#d63626', fillOp: 0.9, stroke: '#7979791a', weight: 1 },
+      // label: 'NAME_2',
       popup: {                                                    // <<< EDIT: property name in your file : label shown to viewers
         tenXa: 'Commune',
         tenTinh: 'Province',
@@ -290,6 +303,7 @@ const CONFIG = {
       },
       highlight: { fill: '#fe85fec3', fillOp: 0.45, stroke: '#fe85fec3', weight: 2 }   // colour of the selected commune   
     },
+
     /*{
       name: '',
       tiles: '/STARFARM_maps_Eng/WebGIS_Provinces_Data/RiceDistribution/{z}/{x}/{y}.png',
@@ -358,16 +372,23 @@ function featStyle(s, f) {
 let MAP, ACTIVE = null;
 function popupBody(l, p) {
   let h = '';
-  if (l.popup) h += '<table class="pp">' + Object.entries(l.popup).map(([k, v]) => `<tr><th>${esc(v)}</th><td>${esc(p.properties[k])}</td></tr>`).join('') + '</table>';
+  if (l.info) h += '<table class="pp">' + Object.entries(l.info).map(([k, v]) => `<tr><th>${esc(k)}</th><td>${esc(v)}</td></tr>`).join('') + '</table>';
+  if (l.popup && l.popup !== true || (l.popup === true && !l.info)) h += popupHTML(l.popup, p);
   return h;
 }
-function highlight(gj, st, l) {
-  clearHL(); ACTIVE = { gj, st };
+function highlight(gj, st, l, layer) {
+  clearHL(); ACTIVE = { gj, st, layer };
   const h = Object.assign({}, st, { fillOp: 0.8, stroke: '#ffffff', weight: 3 }, l.highlight);
-  gj.setStyle(f => featStyle(h, f)); gj.eachLayer(x => x.bringToFront && x.bringToFront());
+  layer.setStyle(featStyle(h, layer.feature));
+  layer.bringToFront();
 }
-function clearHL() { if (ACTIVE) { const { gj, st } = ACTIVE; gj.setStyle(f => featStyle(st, f)); ACTIVE = null; } }
-function valueAt(gr, ll) {                         // raster value under a clicked point
+function clearHL() {
+  if (ACTIVE) {
+    const { st, layer } = ACTIVE;
+    layer.setStyle(featStyle(st, layer.feature));
+    ACTIVE = null;
+  }
+}function valueAt(gr, ll) {                         // raster value under a clicked point
   let x = ll.lng, y = ll.lat;
   if (gr.projection && gr.projection !== 4326) { try { [x, y] = proj4('EPSG:4326', 'EPSG:' + gr.projection, [x, y]); } catch (e) { return null; } }
   const c = Math.floor((x - gr.xmin) / gr.pixelWidth), r = Math.floor((gr.ymax - y) / gr.pixelHeight);
@@ -502,7 +523,7 @@ async function build(l, pane) {
     if (top && pop) gj.on('click', e => {
       const p = (e.layer.feature && e.layer.feature.properties) || {};
       MAP.openPopup(L.popup({ maxHeight: 260 }).setLatLng(e.latlng).setContent(popupBody(l, p) + rasterAt(e.latlng)));
-      highlight(gj, st, l);                        // the whole layer (province) lights up
+      highlight(gj, st, l, e.layer);               // only the clicked commune lights up
     });
     return gj;
   };
@@ -530,6 +551,22 @@ function symHTML(l) {                              // legend symbol drawn with t
   return `<span class="sym"><i class="sw" style="background:${s.fill};border-color:${s.stroke}"></i></span>`;
 }
 
+function rampLegend(g) {
+  const none = g.items.find(l => l.name === 'No rice communes');        // keep as a separate swatch
+  const cls = g.items.filter(l => l !== none);                          // 10-20 ... -90 - -100, in config order
+  const n = cls.length, H = 250;                                        // H = ramp height in px
+  const stops = cls.map((l, i) => `${l.style.fill} ${((i + 0.5) / n * 100).toFixed(1)}%`).join(',');
+  const MAX = 20, MIN = -100;                                           // top and bottom of the ramp
+  const ticks = [20, 10, 0, -20, -40, -60, -80, -100].map(v =>
+    `<span style="position:absolute;left:0;top:${((MAX - v) / (MAX - MIN) * 100).toFixed(1)}%;transform:translateY(-50%)">${v}</span>`).join('');
+  return `<div class="lg"><b>${esc(g.title)}</b>
+    <div style="display:flex;gap:8px;margin-top:6px">
+      <i style="display:block;width:16px;height:${H}px;border:1px solid #0003;background:linear-gradient(to bottom,${stops})"></i>
+      <div style="position:relative;height:${H}px;font-size:12px;min-width:30px">${ticks}</div>
+    </div>
+    ${none ? `<div style="margin-top:8px">${symHTML(none)}${esc(none.name)}</div>` : ''}</div>`;
+}
+
 function legendAll(list) {                         // layers sharing the same "group" go into one legend box
   const out = [], groups = {};
   list.forEach(l => {
@@ -540,7 +577,8 @@ function legendAll(list) {                         // layers sharing the same "g
     } else out.push({ one: l });
   });
   return out.map(g => g.one ? legendHTML(g.one)
-    : `<div class="lg"><b>${esc(g.title)}</b>${g.items.map(l => `<div>${symHTML(l)}${esc(l.name)}</div>`).join('')}</div>`).join('');
+  : g.title === 'Percent Change (%)' ? rampLegend(g)
+  : `<div class="lg"><b>${esc(g.title)}</b>${g.items.map(l => `<div>${symHTML(l)}${esc(l.name)}</div>`).join('')}</div>`).join('');
 }
 
 const Ladder = L.Control.extend({                  // step-ladder scale bar: miles on top, km below
