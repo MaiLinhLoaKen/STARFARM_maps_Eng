@@ -35,7 +35,7 @@ const IMG = {
     2024: "/STARFARM_maps_Eng/WebGIS_CroppingIntensity/WebGIS_CroppingIntensity2024/index_ci2024.html",
   }, // Cropping Intensity maps
   salinity: "/STARFARM_maps_Eng/WebGIS_SWI/index_swi.html", // Salt Water Intrusion map
-  pctchg: "/STARFARM_maps_Eng/WebGIS_Change/WebGIS_Change_PercentChange/index_pctchg.html", // Changes in Cultivation Practices map
+  pctchg: "/STARFARM_maps_Eng/WebGIS_Change/WebGIS_Change_PctChg/index_pctchg.html", // Changes in Cultivation Practices map
   plantareachg: "/STARFARM_maps_Eng/WebGIS_Change/WebGIS_Change_PlantAreaChg/index_pac.html", // Changes in Cultivation Practices map
   farmerHoe: "/STARFARM_maps_Eng/StoryMap_Photo/TrongLua7.png", // Farmer hoeing picture
   tractor: "/STARFARM_maps_Eng/StoryMap_Photo/xekeo.png", // Tractor picture
