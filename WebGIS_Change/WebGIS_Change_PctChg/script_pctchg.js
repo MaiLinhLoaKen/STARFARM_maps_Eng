@@ -163,7 +163,8 @@ const CONFIG = {
     {
       name: 'No rice communes',
       url: '/STARFARM_maps_Eng/WebGIS_Change_Data/WebGIS_Change_Data_PctChg/PctChg_NoRice.geojson',
-      group: 'Percent Change (%)',                        
+      group: 'Percent Change (%)',
+      legend: false,                        
       style: { fill: '#92929211', fillOp: 0.9, stroke: '#7979791a', weight: 1 },                             // true = layer is not shown on the map but still in the legend
       label: 'NAME_2',
       popup: {                                                    // <<< EDIT: property name in your file : label shown to viewers
