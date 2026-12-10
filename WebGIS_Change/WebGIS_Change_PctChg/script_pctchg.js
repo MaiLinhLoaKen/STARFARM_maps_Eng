@@ -554,20 +554,17 @@ function symHTML(l) {                              // legend symbol drawn with t
 function rampLegend(g) {
   const none = g.items.find(l => l.name === 'No rice communes');
   const cls = g.items.filter(l => l !== none);
-  const n = cls.length, ROW = 22, H = n * ROW;
-  const grad = (dir, arr, flip) => `linear-gradient(${dir},${arr.map((l, i) =>
-    `${l.style.fill} ${((flip ? n - i - 0.5 : i + 0.5) / n * 100).toFixed(1)}%`).join(',')})`;
-  const gv = grad('to bottom', cls, false);                            // desktop: 10 - 20 at the top
-  const gh = grad('to right', cls.slice().reverse(), false);           // mobile: -100 on the left, 20 on the right
-  const rows = cls.map(l =>
-    `<div style="height:${ROW}px;display:flex;align-items:center">${symHTML(l)}${esc(l.name)}</div>`).join('');
+  const n = cls.length, H = 250;                                       // H = ramp height on desktop
+  const grad = (dir, arr) => `linear-gradient(${dir},${arr.map((l, i) =>
+    `${l.style.fill} ${((i + 0.5) / n * 100).toFixed(1)}%`).join(',')})`;
+  const gv = grad('to bottom', cls);                                   // desktop: 10 - 20 at the top
+  const gh = grad('to right', cls.slice().reverse());                  // mobile: -100 on the left
   const MIN = -100, MAX = 20;
-  const ticks = [-100, -80, -60, -40, -20, 0, 20].map(v =>
-    `<span style="left:${((v - MIN) / (MAX - MIN) * 100).toFixed(1)}%;transform:translateX(${v === MAX ? '-100%' : v === MIN ? '0' : '-50%'})">${v}</span>`).join('');
+  const ticks = [20, 0, -20, -40, -60, -80, -100].map(v =>
+    `<span style="--pv:${((MAX - v) / (MAX - MIN) * 100).toFixed(1)}%;--ph:${((v - MIN) / (MAX - MIN) * 100).toFixed(1)}%;--tx:${v === MAX ? '-100%' : v === MIN ? '0' : '-50%'}">${v}</span>`).join('');
   return `<div class="lg"><b>${esc(g.title)}</b>
     <div class="rp" style="--h:${H}px">
       <i class="rp-bar" style="--gv:${gv};--gh:${gh}"></i>
-      <div class="rp-rows">${rows}</div>
       <div class="rp-ticks">${ticks}</div>
     </div>
     ${none ? `<div style="margin-top:8px">${symHTML(none)}${esc(none.name)}</div>` : ''}</div>`;

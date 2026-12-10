@@ -36,18 +36,19 @@ body{font:14px/1.4 "gill sans",system-ui,sans-serif;color:#1d2a27}
 }
 
 /* Ramp legend: vertical on desktop */
-.rp{display:flex;gap:10px;margin-top:6px}
+.rp{display:flex;gap:6px;padding:8px 0}
 .rp-bar{display:block;flex:none;width:16px;height:var(--h);border:1px solid #0003;background:var(--gv)}
-.rp-ticks{display:none}
+.rp-ticks{position:relative;width:32px;height:var(--h);font-size:12px}
+.rp-ticks span{position:absolute;left:0;top:var(--pv);transform:translateY(-50%)}
 
 /* Ramp legend: horizontal on mobile */
-@media (max-width:760px){          /* was 600px */
-  .rp{display:block;width:100%;max-width:320px}   /* was width:190px */
+@media (max-width:760px){
+  .rp{display:block;width:100%;max-width:320px;padding:0}
   .rp-bar{width:100%;height:14px;background:var(--gh)}
-  .rp-rows{display:none}
-  .rp-ticks{display:block;position:relative;height:16px;margin-top:2px;font-size:12px}
-  .rp-ticks span{position:absolute;top:0}
+  .rp-ticks{width:auto;height:16px;margin-top:2px}
+  .rp-ticks span{top:0;left:var(--ph);transform:translateX(var(--tx))}
 }
+
 /* Mobile layout: map on top, legend bar below */
 @media (max-width: 760px) {
   body { display: flex; flex-direction: column; }
