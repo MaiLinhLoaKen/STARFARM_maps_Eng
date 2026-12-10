@@ -538,17 +538,23 @@ function symHTML(l) {                              // legend symbol drawn with t
 }
 
 function rampLegend(g) {
-  const none = g.items.find(l => l.name === 'No rice communes');        // keep as a separate swatch
-  const cls = g.items.filter(l => l !== none);                          // 10-20 ... -90 - -100, in config order
-  const n = cls.length, H = 250;                                        // H = ramp height in px
-  const stops = cls.map((l, i) => `${l.style.fill} ${((i + 0.5) / n * 100).toFixed(1)}%`).join(',');
-  const MAX = 20, MIN = -100;                                           // top and bottom of the ramp
-  const ticks = [20, 10, 0, -20, -40, -60, -80, -100].map(v =>
-    `<span style="position:absolute;left:0;top:${((MAX - v) / (MAX - MIN) * 100).toFixed(1)}%;transform:translateY(-50%)">${v}</span>`).join('');
+  const none = g.items.find(l => l.name === 'No rice communes');
+  const cls = g.items.filter(l => l !== none);
+  const n = cls.length, ROW = 22, H = n * ROW;
+  const grad = (dir, arr, flip) => `linear-gradient(${dir},${arr.map((l, i) =>
+    `${l.style.fill} ${((flip ? n - i - 0.5 : i + 0.5) / n * 100).toFixed(1)}%`).join(',')})`;
+  const gv = grad('to bottom', cls, false);                            // desktop: 10 - 20 at the top
+  const gh = grad('to right', cls.slice().reverse(), false);           // mobile: -100 on the left, 20 on the right
+  const rows = cls.map(l =>
+    `<div style="height:${ROW}px;display:flex;align-items:center">${symHTML(l)}${esc(l.name)}</div>`).join('');
+  const MIN = -100, MAX = 20;
+  const ticks = [-100, -80, -60, -40, -20, 0, 20].map(v =>
+    `<span style="left:${((v - MIN) / (MAX - MIN) * 100).toFixed(1)}%;transform:translateX(${v === MAX ? '-100%' : v === MIN ? '0' : '-50%'})">${v}</span>`).join('');
   return `<div class="lg"><b>${esc(g.title)}</b>
-    <div style="display:flex;gap:8px;margin-top:6px">
-      <i style="display:block;width:16px;height:${H}px;border:1px solid #0003;background:linear-gradient(to bottom,${stops})"></i>
-      <div style="position:relative;height:${H}px;font-size:12px;min-width:30px">${ticks}</div>
+    <div class="rp" style="--h:${H}px">
+      <i class="rp-bar" style="--gv:${gv};--gh:${gh}"></i>
+      <div class="rp-rows">${rows}</div>
+      <div class="rp-ticks">${ticks}</div>
     </div>
     ${none ? `<div style="margin-top:8px">${symHTML(none)}${esc(none.name)}</div>` : ''}</div>`;
 }
