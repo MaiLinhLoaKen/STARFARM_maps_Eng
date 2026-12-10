@@ -831,13 +831,30 @@ const SHARE_URL = "";   // your website address, e.g. "https://my-site.com/story
    CHANGES IN CULTIVATION PRACTICES: Percent Change / Plant Area Change buttons
    ============================================================ */
 (function setupChangeTabs() {
-  const group = $("#chgTabs"), box = $("#chgmap"), cap = $("#chgcap");
+  const group = $("#chgTabs"), box = $("#chgmap"), cap = $("#chgcap"), txt = $("#chgtext");
   if (!group || !box) return;
+
+  const TEXT = {
+    pctchg: {
+      cap: "Percent Change in cultivation practices, 2018–2024",
+      html: "<p>In the Percent Change view, rice cultivation declined across much of the mapped region, although the change appears fairly modest in most communes. The most severe losses are clustered in the central-eastern delta, between and around the main river branches, while gains are concentrated in the northwest, with smaller pockets in the north and near the southern coast. Interestingly, many of the sharpest declines lie well inland of the 2016 salinity line, which suggests that salinity alone is unlikely to explain the shift and that factors such as higher returns from fruit orchards, changes in water management and land-use policy may also have played a part.</p>",
+    },
+    plantareachg: {
+      cap: "Plant Area Change in cultivation practices, 2018–2024",
+      html: "<p>The Plant Area Change view reveals a broadly similar pattern, with concentrated losses in the central-east and a large block of gains in the northwest, but it also shows stronger increases in a few northern and southeastern communes. These differences indicate that our understanding of an individual commune depends partly on how the change in rice cultivation is measured. From a geographical perspective, the northwest (roughly the Long Xuyen Quadrangle) is notable because rice held steady or expanded even in some areas near the coast, possibly thanks to dikes, sluice gates and canals that supply fresh water and limit salt intrusion. In the central-east, by contrast, conversion to perennial fruit trees is a likely explanation for the losses. Such a change is harder to reverse than a switch between annual crops, since orchards take years to mature and can themselves be sensitive to salt.</p>",
+    },
+  };
+
+  function view(key) {
+    group.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", b.dataset.view === key));
+    box.querySelectorAll("iframe").forEach((f) => f.classList.toggle("chg-on", f.dataset.img === key));
+    cap.textContent = TEXT[key].cap;
+    txt.innerHTML = TEXT[key].html;
+  }
+
   group.addEventListener("click", (e) => {
     const b = e.target.closest("button[data-view]");
-    if (!b) return;
-    group.querySelectorAll("button").forEach((x) => x.setAttribute("aria-pressed", x === b));
-    box.querySelectorAll("iframe").forEach((f) => f.classList.toggle("chg-on", f.dataset.img === b.dataset.view));
-    cap.textContent = b.textContent + " in cultivation practices, 2018–2024";
+    if (b) view(b.dataset.view);
   });
+  view("pctchg");   // show the first view on load
 })();
