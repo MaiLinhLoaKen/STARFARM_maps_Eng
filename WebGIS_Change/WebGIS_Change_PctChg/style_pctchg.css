@@ -41,10 +41,32 @@ body{font:14px/1.4 "gill sans",system-ui,sans-serif;color:#1d2a27}
 .rp-ticks{display:none}
 
 /* Ramp legend: horizontal on mobile */
-@media (max-width:600px){
-  .rp{display:block;width:190px}
+@media (max-width:760px){          /* was 600px */
+  .rp{display:block;width:100%;max-width:320px}   /* was width:190px */
   .rp-bar{width:100%;height:14px;background:var(--gh)}
   .rp-rows{display:none}
   .rp-ticks{display:block;position:relative;height:16px;margin-top:2px;font-size:12px}
   .rp-ticks span{position:absolute;top:0}
+}
+/* Mobile layout: map on top, legend bar below */
+@media (max-width: 760px) {
+  body { display: flex; flex-direction: column; }
+  #map { flex: 1 1 auto; height: auto; min-height: 0; }
+
+  #legend {
+    position: static;                       /* no longer floats over the map */
+    flex: 0 0 auto;
+    max-height: none; overflow: visible;
+    flex-direction: row; flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 6px 15px;
+    padding: 8px;
+    background: #f4f1ea;                    /* bar colour */
+    border-top: 1px solid #0003;
+    font-size: 12px;
+  }
+  .lg { background: none; box-shadow: none; padding: 0; min-width: 0; font-size: 11px; }
+  #legend .lg { flex: 1 1 100%; display: grid; grid-template-columns: 1fr 1fr; gap: 6px 12px; }
+  .lg > b { grid-column: 1 / -1; margin-bottom: 2px; }
+  .lg > div, .lg > .rp { grid-column: 1 / -1; }   /* each row, and the ramp, spans the full width */
 }
