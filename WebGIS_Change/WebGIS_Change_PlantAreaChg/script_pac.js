@@ -30,7 +30,7 @@ const CONFIG = {
   zoomControl: true,
   minZoom: 5,                                    
   globe: {
-  position: 'bottomleft', size: 150, sizesmall: 90, sizemedium: 120,
+  position: 'bottomleft', size: innerWidth < 600 ? 90 : innerWidth < 1000 ? 120 : 150,
   vector: {
     style: 'https://www.arcgis.com/sharing/rest/content/items/273bf8d5c8ac400183fc24e109d20bcf/resources/styles/root.json',
     tiles: 'https://basemaps.arcgis.com/arcgis/rest/services/World_Basemap_v2/VectorTileServer/tile/{z}/{y}/{x}.pbf'
@@ -617,8 +617,7 @@ async function addGlobe(map, o) {                  // small 3D globe drawn with 
   const vec = o.vector || (CONFIG.layers.find(l => l.vector) || {}).vector;
   if (!vec) { console.warn('Globe needs a "vector" style'); return; }
   document.head.append(Object.assign(document.createElement('style'), { textContent: '.globe{position:relative;pointer-events:none;filter:drop-shadow(3px 6px 6px rgba(0,0,0,.35))}.globe .gmap{position:absolute!important;inset:0}.globe .gbox{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);border:2px solid #fff;background:rgba(31,78,140,.7);box-sizing:border-box}' }));
-  const size = innerWidth < 600 ? (o.sizeSmall || 90) : innerWidth < 1000 ? (o.sizeMedium || 120) : (o.size || 150), R = size / 2 - 5, ctl = L.control({ position: o.position || 'bottomleft' });
-  ctl.onAdd = () => { const d = L.DomUtil.create('div', 'globe'); d.style.width = d.style.height = size + 'px'; d.innerHTML = '<div class="gmap"></div><i class="gbox"></i>'; return d; };
+  const size = o.size || 150, R = size / 2 - 5, ctl = L.control({ position: o.position || 'bottomleft' });  ctl.onAdd = () => { const d = L.DomUtil.create('div', 'globe'); d.style.width = d.style.height = size + 'px'; d.innerHTML = '<div class="gmap"></div><i class="gbox"></i>'; return d; };
   ctl.addTo(map);
   const box = ctl.getContainer().querySelector('.gbox'), c0 = map.getCenter();
   const m = new maplibregl.Map({ container: ctl.getContainer().querySelector('.gmap'), style: await vstyle(vec), center: [c0.lng, c0.lat],
