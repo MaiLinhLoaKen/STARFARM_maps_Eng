@@ -70,3 +70,9 @@ body{font:14px/1.4 "gill sans",system-ui,sans-serif;color:#1d2a27}
   .lg > b { grid-column: 1 / -1; margin-bottom: 2px; }
   .lg > div, .lg > .rp { grid-column: 1 / -1; }   /* each row, and the ramp, spans the full width */
 }
+
+/* Desktop: legend boxes side by side, ramp without swatches */
+@media (min-width: 761px) {
+  #legend { flex-direction: row; align-items: flex-end; gap: 8px; }
+  .rp-rows .sym { display: none; }          /* hide the colour squares, keep the ramp + names */
+}
