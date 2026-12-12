@@ -1,204 +1,568 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>A Delta Under Pressure</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;0,700;1,400;1,600&display=swap">
-<!-- Leaflet is only needed for live GeoServer maps (GEO in script.js). Remove the comment marks around the two Leaflet lines (here and at the bottom) if you use GeoServer. -->
-<!-- <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.css"> -->
-<link rel="icon" id="favicon" href="assets/favicon.png">   <!-- tab logo: set the file in script.js (IMG.favicon) -->
-<link rel="stylesheet" href="style.css">
-</head>
-<body>
-<div class="hero"><div class="card"><h1><b>A Delta Under Pressure</b></h1>
-<p>Vietnam’s Mekong Delta: A Data Profile of Agriculture and Climate Risk</p>
-<small>STAR FARM, 2023 – 2027</small>
-</div></div>
-
-<!-- NAVIGATION BAR -->
-<header><nav><a href="#about">About STAR FARM</a><a href="#vietnam">Vietnam Mekong Delta</a><a href="#crop">Total Crop Surface</a><a href="#intensity">Cropping Intensity per Commune</a><a href="#salt">Saltwater Intrusion</a><a href="#changes">Changes in Cultivation Practices</a><a href="#methane">Methane Emission</a><a href="#conclusion">Conclusion</a><a href="#next">The Next Chapter</a><a href="#aboutus">About us</a></nav></header>
-
-<!-- TIENG VIET BUTTON -->
-<section id="about" style="max-width:1360px">
-<div class="lang-switch">
-  <button class="pill share-btn" type="button" id="shareBtn" aria-haspopup="dialog" aria-expanded="false" aria-label="Share this story">
-    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 10.5l6.8-4M8.6 13.5l6.8 4"/></svg>
-  </button>
-  <a class="pill" href="https://mailinhloaken.github.io/STARFARM_maps_Vie/">Tiếng Việt</a>
-
-  <div class="share-box" id="shareBox" role="dialog" aria-label="Share this story" hidden>
-    <img class="share-qr" data-img="qr" alt="QR code to open this story">
-    <input class="share-link" id="shareLink" type="text" readonly aria-label="Link to this story">
-    <button class="pill share-copy" id="copyLink" type="button">Copy link</button>
-  </div>
-</div>
-
-<!-- ABOUT STAR FARM -->
-<div class="about"><div class="art"><div class="ill" data-label="Illustration: farmer planting rice (assets/farmer1.png)" style="--ar:1.2"><img data-img="farmer" alt=""></div><div class="ill" data-label="Partner logos (assets/logos_row_padded.png)" style="--ar:5;margin-top:12px"><img data-img="logos" alt="Project partners: IRD, FAO, Can Tho University, CIRAD, DeSIRA, European Union"></div></div>
-<div class="atxt"><h2>About STAR FARM</h2>
-<p class="sub"><i>Smart Agro-ecological Transformation of Farming Systems towards Resilience and Sustainability in Middle and Coastal Zones of the Viet Nam Mekong Delta (STAR FARM)</i></p>
-<p class="lead">STAR FARM is an EU-funded project helping farms in Vietnam’s Mekong Delta cope with a changing climate.</p>
-<p>The delta is one of the world’s great rice-growing regions, but it is under pressure from rising heat, sinking land, and salt water creeping in from the sea. This story shows what has happened to farmland here between 2018–2024, and what may happen next.</p></div></div>
-</section>
-<section class="quote-section" aria-label="A farmer’s perspective">
-  <blockquote class="farmer-quote">
-    <span class="quote-mark" aria-hidden="true">“</span>
-    <div>
-      <p>Farming is a job that only those who truly love it can do; it's extremely hard work. Farming is the hardest job, you have to be out, rain or shine.</p>
-      <cite>Man, Đồng Tháp, July 2025</cite>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>A Delta Under Pressure</title>
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;0,700;1,400;1,600&display=swap"
+    />
+    <!-- Leaflet is only needed for live GeoServer maps (GEO in script.js, section 2). Remove the comment marks around the two Leaflet lines (here and at the bottom) if you use GeoServer. -->
+    <!-- <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.css"> -->
+    <link rel="icon" id="favicon" href="assets/favicon.png" />
+    <!-- tab logo: set the file in script.js (IMG.favicon) -->
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="hero">
+      <div class="card">
+        <h1><b>A Delta Under Pressure</b></h1>
+        <p>Vietnam’s Mekong Delta: A Data Profile of Agriculture and Climate Risk</p>
+        <small>STAR FARM, 2023 – 2027</small>
+      </div>
     </div>
-  </blockquote>
-</section>
-<section id="vietnam" class="rule-top" style="max-width:1320px"><h2 style="margin:12px 0 60px">Vietnam Mekong Delta</h2>
-<div class="fig map-view" data-label="Web map: Mekong Delta overview" style="aspect-ratio:1.8">
-  <iframe data-img="overview" title="Mekong Delta map" loading="lazy"></iframe>
-</div>
-<p class="intro">Vietnam’s Mekong Delta is a triangular plain bordered by Cambodia, the East Sea, and the Gulf of Thailand.<br>&amp;<br>The Mekong and Bassac rivers (known in Vietnam as Tiền River and Hậu River) have sustained the delta’s freshwater and food supply for centuries.</p>
-<div class="stats"><div><b>40,500<br>km²</b><span>Total Area</span></div><div><b>24,000<br>km²</b><span>Total Crop Surface</span></div><div><b>600<br>km</b><span>Coast Line</span></div></div>
-</section>
 
-<!-- TOTAL CROP SURFACE -->
-<section id="crop" class="rule-top">
-<hr class="rule"><h2>Total Crop Surface</h2>
-<p>Total crop surface refers to the <b>amount of land actively planted with crops</b>, measured in km², for a given province in a given year. A decline in this figure indicates that land was left idle, converted to shrimp ponds or residential use, or affected by drought and salinity. An increase indicates that land has returned to agricultural production.</p>
-<div class="tabs" id="tabs" role="group" aria-label="Province"></div>
-</section>
-<div class="crop">
-  <div class="fig bg map-view" data-label="Map: selected province highlighted">
-    <iframe id="pmap" title="Province map"></iframe>
-  </div>
-<div class="panel"><p class="lead" id="head"></p>
-  <div class="chartrow">
-  <button class="nav-small nav-prev" type="button" aria-label="Previous province">‹</button>
-  <div class="chart"><h3 id="ct"></h3><svg id="svg" viewBox="0 0 400 300" width="100%" role="img" aria-label="Crop surface 2018 to 2024"></svg></div>
-  <button class="nav-small nav-next" type="button" aria-label="Next province">›</button>
-</div>
+    <!-- NAVIGATION BAR -->
+    <header>
+      <nav>
+        <a href="#about">About STAR FARM</a>
+        <a href="#vietnam">Vietnam Mekong Delta</a>
+        <a href="#crop">Total Crop Surface</a>
+        <a href="#intensity">Cropping Intensity per Commune</a>
+        <a href="#salt">Saltwater Intrusion</a>
+        <a href="#changes">Changes in Cultivation Practices</a>
+        <a href="#methane">Methane Emission</a>
+        <a href="#conclusion">Conclusion</a>
+        <a href="#next">The Next Chapter</a>
+        <a href="#aboutus">About us</a>
+      </nav>
+    </header>
 
-<p id="txt"></p></div>
-<div class="count">
-  <button id="prev" class="nav-prev" type="button" aria-label="Previous province">‹</button>
-  <span id="cnt" aria-live="polite"></span>
-  <button id="nextp" class="nav-next" type="button" aria-label="Next province">›</button>
-</div>
-</div>
+    <!-- TIENG VIET BUTTON -->
+    <section id="about" style="max-width: 1360px">
+      <div class="lang-switch">
+        <button
+          class="pill share-btn"
+          type="button"
+          id="shareBtn"
+          aria-haspopup="dialog"
+          aria-expanded="false"
+          aria-label="Share this story"
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="18" cy="5" r="3" />
+            <circle cx="6" cy="12" r="3" />
+            <circle cx="18" cy="19" r="3" />
+            <path d="M8.6 10.5l6.8-4M8.6 13.5l6.8 4" />
+          </svg>
+        </button>
+        <a class="pill" href="https://mailinhloaken.github.io/STARFARM_maps_Vie/">Tiếng Việt</a>
 
-<!-- CROPPING INTENSITY PER COMMUNE -->
-<section id="intensity" class="wide" style="padding-bottom:0">
-<h2>Cropping Intensity per Commune</h2>
-<p style="max-width:1060px;margin:0 auto 20px">It is <b>how many times a year</b> the same piece of land is planted and harvested. Grow one rice crop a year, the intensity is 1. Grow three, it is 3.</p></section>
-<div class="side">
-<div class="sticky">
-  <div class="fig map-view" id="imap" data-label="Intensity map, 2018">
-    <iframe id="iimg" title="Intensity map"></iframe>
-  </div>
-  <div class="years" id="years" role="group" aria-label="Year"></div>
-</div>
-<div id="steps"></div></div>
+        <div class="share-box" id="shareBox" role="dialog" aria-label="Share this story" hidden>
+          <img class="share-qr" data-img="qr" alt="QR code to open this story" />
+          <input
+            class="share-link"
+            id="shareLink"
+            type="text"
+            readonly
+            aria-label="Link to this story"
+          />
+          <button class="pill share-copy" id="copyLink" type="button">Copy link</button>
+        </div>
+      </div>
 
-<!-- SALTWATER INTRUSION -->
-<section id="salt" class="rule-top">
-<hr class="rule"><h2>Saltwater Intrusion</h2>
-<div class="duo"><div class="ill" data-label="Illustration: farmer with hoe (assets/farmer-hoe.png)" style="--ar:.9"><img data-img="farmerHoe" alt="Farmer"></div><div>
-<p><b>Saltwater Intrusion (SWI)</b> is the movement of <b>saline water into inland freshwater resources</b>. This natural phenomenon is an outcome of the interaction between upstream water flowing down the river and salt water pushed inland by ocean tides (as cited in <a href="https://doi.org/10.1016/j.scitotenv.2021.148651">Ho, 2021</a>).</p>
-<p>The map below shows <b>2 salinity isolines</b> (<i>a line that connects things with the same value</i>), one is the <b>2016 observed salinity isoline</b> and the other is the <b>“worst case” scenario</b>. The “worst case” is a modeled future for the year 2040 in which everything goes wrong at once: global warming reaches an extreme 3–4°C, every sluice gate protecting the delta is removed, the land sinks by a further 4%, and riverbeds are cut 3 billion m³ deeper by sand mining and reduced sediment. Under those conditions, salt water pushes far further inland than the 2016 line. It shows how far the boundary could end up, where farming could no longer rely on fresh water (see more in: <a href="https://doi.org/10.1038/s43247-021-00208-5">Eslami, 2021</a>).</p></div></div>
-<figure style="margin:0">
-  <div class="fig map-view" data-label="Web map: salinity isolines">
-    <iframe data-img="salinity" title="Salinity map" loading="lazy"></iframe>
-  </div>
-<figcaption>Salinity Isolines of 2016 Observed data and of the Worst case scenario, and Rice lost to Saltwater Intrusion</figcaption></figure>
-<!-- Communes affected by saltwater intrusion -->
-<div class="swi-bars" role="group" aria-label="Communes affected by saltwater intrusion">
-  <div class="swi-bar">
-    <div class="swi-head"><span>2016 observed salinity isoline</span><b>209 / 591 communes affected</b></div>
-    <div class="swi-track" role="progressbar" aria-label="Communes affected in 2016" aria-valuemin="0" aria-valuemax="591" aria-valuenow="209"><i style="width:35.4%"></i></div>
-  </div>
-  <div class="swi-bar">
-    <div class="swi-head"><span>2040 worst-case scenario</span><b>333 / 591 communes affected</b></div>
-    <div class="swi-track" role="progressbar" aria-label="Communes affected in 2040" aria-valuemin="0" aria-valuemax="591" aria-valuenow="333"><i style="width:56.3%"></i></div>
-  </div>
-</div>
-<div class="salt-timeline" aria-label="Timeline of saltwater intrusion events">
-  <h3></h3>
-  <div class="timeline-track">
-    <article class="timeline-item"><span class="timeline-year">2015–2016</span><p>The drought and saltwater intrusion were reported as the most severe in 100 years.</p></article>
-    <article class="timeline-item"><span class="timeline-year">2019–2020</span><p>Increased salinity affected 10 of 13 provinces in the Mekong Delta during the 2019–2020 crop season, impacting 58,000 hectares of rice.</p></article>
-  </div>
-</div>
-</section>
+      <!-- ABOUT STAR FARM -->
+      <div class="about">
+        <div class="art">
+          <div
+            class="ill"
+            data-label="Illustration: farmer planting rice (assets/farmer1.png)"
+            style="--ar: 1.2"
+          >
+            <img data-img="farmer" alt="" />
+          </div>
+          <div
+            class="ill"
+            data-label="Partner logos (assets/logos_row_padded.png)"
+            style="--ar: 5; margin-top: 12px"
+          >
+            <img
+              data-img="logos"
+              alt="Project partners: IRD, FAO, Can Tho University, CIRAD, DeSIRA, European Union"
+            />
+          </div>
+        </div>
+        <div class="atxt">
+          <h2>About STAR FARM</h2>
+          <p class="sub">
+            <i
+              >Smart Agro-ecological Transformation of Farming Systems towards Resilience and
+              Sustainability in Middle and Coastal Zones of the Viet Nam Mekong Delta (STAR FARM)</i
+            >
+          </p>
+          <p class="lead">
+            STAR FARM is an EU-funded project helping farms in Vietnam’s Mekong Delta cope with a
+            changing climate.
+          </p>
+          <p>
+            The delta is one of the world’s great rice-growing regions, but it is under pressure
+            from rising heat, sinking land, and salt water creeping in from the sea. This story
+            shows what has happened to farmland here between 2018–2024, and what may happen next.
+          </p>
+        </div>
+      </div>
+    </section>
+    <section class="quote-section" aria-label="A farmer’s perspective">
+      <blockquote class="farmer-quote">
+        <span class="quote-mark" aria-hidden="true">“</span>
+        <div>
+          <p>
+            Farming is a job that only those who truly love it can do; it's extremely hard work.
+            Farming is the hardest job, you have to be out, rain or shine.
+          </p>
+          <cite>Man, Đồng Tháp, July 2025</cite>
+        </div>
+      </blockquote>
+    </section>
+    <section id="vietnam" class="rule-top" style="max-width: 1320px">
+      <h2 style="margin: 12px 0 60px">Vietnam Mekong Delta</h2>
+      <div
+        class="fig map-view"
+        data-label="Web map: Mekong Delta overview"
+        style="aspect-ratio: 1.8"
+      >
+        <iframe data-img="overview" title="Mekong Delta map" loading="lazy"></iframe>
+      </div>
+      <p class="intro">
+        Vietnam’s Mekong Delta is a triangular plain bordered by Cambodia, the East Sea, and the
+        Gulf of Thailand.<br />&amp;<br />The Mekong and Bassac rivers (known in Vietnam as Tiền
+        River and Hậu River) have sustained the delta’s freshwater and food supply for centuries.
+      </p>
+      <div class="stats">
+        <div>
+          <b>40,500<br />km²</b><span>Total Area</span>
+        </div>
+        <div>
+          <b>24,000<br />km²</b><span>Total Crop Surface</span>
+        </div>
+        <div>
+          <b>600<br />km</b><span>Coast Line</span>
+        </div>
+      </div>
+    </section>
 
-<!--CHANGES-->
-<section id="changes" class="rule-top">
-<hr class="rule"><h2>Changes in Cultivation Practices</h2>
-<p>These maps show how rice cultivation changed across the communes of the Mekong Delta between 2018 and 2024, with red and orange areas indicating a decline, green areas indicating an increase, pale cream representing little change or a slight decline, and grey marking communes without rice. The two lines add important context by comparing the extent of salt intrusion observed in 2016 with the worst-case extent predicted for 2040.</p>
-<div class="tabs" id="chgTabs" role="group" aria-label="Change map">
-  <button type="button" data-view="pctchg" aria-pressed="true">Percent Change</button>
-  <button type="button" data-view="plantareachg" aria-pressed="false">Plant Area Change</button>
-</div>
-<div class="chg-text" id="chgtext"></div>
-<figure style="margin:0">
-  <div class="fig map-view" id="chgmap" data-label="Web map: changes in cultivation practices">
-    <iframe data-img="pctchg" class="chg-on" title="Percent Change map" loading="lazy"></iframe>
-    <iframe data-img="plantareachg" title="Plant Area Change map" loading="lazy"></iframe>
-  </div>
-  <figcaption id="chgcap">Percent Change in cultivation practices, 2018–2024</figcaption>
-</figure>
-</section>
+    <!-- TOTAL CROP SURFACE -->
+    <section id="crop" class="rule-top">
+      <hr class="rule" />
+      <h2>Total Crop Surface</h2>
+      <p>
+        Total crop surface refers to the <b>amount of land actively planted with crops</b>, measured
+        in km², for a given province in a given year. A decline in this figure indicates that land
+        was left idle, converted to shrimp ponds or residential use, or affected by drought and
+        salinity. An increase indicates that land has returned to agricultural production.
+      </p>
+      <div class="tabs" id="tabs" role="group" aria-label="Province"></div>
+    </section>
+    <div class="crop">
+      <div class="fig bg map-view" data-label="Map: selected province highlighted">
+        <iframe id="pmap" title="Province map"></iframe>
+      </div>
+      <div class="panel">
+        <p class="lead" id="head"></p>
+        <div class="chartrow">
+          <button class="nav-small nav-prev" type="button" aria-label="Previous province">‹</button>
+          <div class="chart">
+            <h3 id="ct"></h3>
+            <svg
+              id="svg"
+              viewBox="0 0 400 300"
+              width="100%"
+              role="img"
+              aria-label="Crop surface 2018 to 2024"
+            ></svg>
+          </div>
+          <button class="nav-small nav-next" type="button" aria-label="Next province">›</button>
+        </div>
 
-<!-- METHANE EMISSION -->
-<section id="methane" class="rule-top">
-<hr class="rule"><h2>Methane Emission</h2>
-<div class="duo r"><div>
-<p>Rice fields are usually kept flooded for most of the growing season. That flooding is good for rice, but underwater soil produces <b>methane,</b> a greenhouse gas, like carbon dioxide but stronger.</p>
-<p>There are <b>two different ways of managing rice fields:</b><br><b>Continuous Flooding</b> (CF): the traditional method, where the field stays covered in water almost the entire growing season.<br><b>Alternate Wetting and Drying</b> (AWD): a newer method where farmers let the field dry out partially between waterings, instead of keeping it flooded all the time.</p></div><div class="ill" data-label="Illustration: tractor (assets/tractor.png)" style="--ar:1.15"><img data-img="tractor" alt=""></div></div>
-<div class="two"><div class="chart"><h3>Total Emission</h3><svg id="m1" viewBox="0 0 400 330" width="100%"></svg></div>
-<div class="chart">
-  <h3>Emission per hectare</h3><svg id="m2" viewBox="0 0 400 330" width="100%"></svg></div>
-</div>
-<figcaption>Total emission (tons) and emission per hectare (kg/ha) across 11 scenarios from Continuous Flooding to Alternate Wetting and Drying</figcaption>
-<div class="two" style="margin-top:20px"><div><h3>100% Continuous Flooding (0% AWD)</h3><p>A <b>“worst case”</b> scenario for methane. Every field <b>keeps the traditional flooding</b>, producing the <b>highest emissions</b>, with a dark <b>orange hot spot over An Giang</b>.</p></div>
-<div style="text-align:right"><h3>100% Alternate Wetting and Drying</h3><p>A <b>“best case”</b> scenario, where <b>every field switches to the water-saving AWD method</b>. The An Giang hot spot disappears, replaced by <b>cooler, lighter colors</b> across almost the whole delta.</p></div></div>
-<div class="swipe map-view" id="sw"><div class="fig" data-label="Methane map: 100% AWD">
-  <iframe data-img="methaneAwd" title="AWD map"></iframe>
-</div>
-<div class="fig top" data-label="Methane map: 100% continuous flooding">
-  <iframe data-img="methaneCf" title="CF map"></iframe>
-</div>
-<span class="tag" style="left:10px">100% CF</span><span class="tag" style="right:10px">100% AWD</span>
-<div class="bar" id="swh" role="slider" tabindex="0" aria-label="Compare methane maps" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"><i></i></div></div>
-</section>
+        <p id="txt"></p>
+      </div>
+      <div class="count">
+        <button id="prev" class="nav-prev" type="button" aria-label="Previous province">‹</button>
+        <span id="cnt" aria-live="polite"></span>
+        <button id="nextp" class="nav-next" type="button" aria-label="Next province">›</button>
+      </div>
+    </div>
 
-<!-- CONCLUSION -->
-<section id="conclusion" class="rule-top">
-<hr class="rule"><h2>Conclusion</h2>
-<div class="duo r"><div>
-<p>Between 2018 and 2024 the Mekong Delta <b>lost rice land unevenly</b>. Every one of the six provinces followed the same shape: <b>steady until about 2021, falling to a low point in 2023, then partly recovering in 2024</b>, but none returned to where they started. The losses sit almost exactly where salt water has been reaching the fields.</p>
-<p>Not all of this decline reflects land lost to farming altogether, but for many communes, it reflects <b>land moving away from rice</b> specifically. As salinity has made rice cultivation harder or impossible in certain areas, farmers have adapted by <b>converting fields to shrimp ponds,</b> or <b>shifting to more salt-tolerant crops like mango and coconut</b>. This rational, deliberate response to a changing environment also means the delta’s agricultural identity is quietly shifting away from rice in the areas hit hardest by salt.</p>
-</div>
-<div class="ill" data-label="Illustration: lotus boat (assets/boat-lotus.png)" style="--ar:1.4;align-self:start"><img data-img="boatLotus" alt=""></div>
-</div>
-<div class="duo fishing"><div>
-  <div class="ill" data-label="Illustration: fishing boat (assets/boat-fishing.png)" style="--ar:1.6"><img data-img="boatFishing" alt=""></div>
-<p>The <b>salinity lines make the risk visible in advance</b>. The 2016 line marks land that is already affected; the 2040 worst-case line marks land that is not yet affected but could be, if warming continues, protective gates are removed, and the ground keeps sinking. Communes between the two lines are the ones to plan for now.</p>
-<p><b>Rice grown under permanent flooding releases the most methane</b>, and in a delta that’s already losing ground to salt and running short of fresh water, that’s a second pressure the region can’t easily absorb. The fix for both problems is the same one: <b>Alternate Wetting and Drying (AWD), applied under the One-Million Hectare Rice (OMHR) framework, removes the methane hot spot while producing the same amount of rice and using less water</b>. The method that cuts emissions is also the method that helps farms survive.</p></div></div>
-</section>
-<div class="next" id="next"><div class="nin"><h2>The Next Chapter</h2>
-<p>Everything above has already occurred. But what happens if nothing changes, how much profit will farmers lose to climate crisis unless there is a shift, where should AWD/OMHR be prioritized, etc? Those are the questions STAR FARM is built to answer.</p>
-<p>The data portal picks up from 2024 with forecasting on methane emission, labor intensity, profit margin, and more.</p>
-<p><a class="btn" href="https://dashboard-star-farm.vercel.app/">Visit STAR FARM Dashboard</a></p></div></div>
+    <!-- CROPPING INTENSITY PER COMMUNE -->
+    <section id="intensity" class="wide" style="padding-bottom: 0">
+      <h2>Cropping Intensity per Commune</h2>
+      <p style="max-width: 1060px; margin: 0 auto 20px">
+        It is <b>how many times a year</b> the same piece of land is planted and harvested. Grow one
+        rice crop a year, the intensity is 1. Grow three, it is 3.
+      </p>
+    </section>
+    <div class="side">
+      <div class="sticky">
+        <div class="fig map-view" id="imap" data-label="Intensity map, 2018">
+          <iframe id="iimg" title="Intensity map"></iframe>
+        </div>
+        <div class="years" id="years" role="group" aria-label="Year"></div>
+      </div>
+      <div id="steps"></div>
+    </div>
 
-<!-- ABOUT US -->
-<footer id="aboutus"><div class="in"><div class="fcol"><h2>About us</h2>
-<p class="addr">International Joint Laboratory ACROSS – Advanced Computational Research On Sustainability Science<br>5th Floor, A1 Building, Thuy Loi University, 175 Tay Son, Hanoi<br>across@tlu.edu.vn<br><a href="https://across-lab.org/">https://across-lab.org/</a></p>
-<div class="ill flogos" data-label="Logos (assets/footer-logos.png)" style="--ar:4"><img data-img="footerLogos" alt="Partner and funder logos"></div></div>
-<div class="fcol"><div class="how"><h3>How the maps are made</h3><p>These maps come from Sentinel-1, a European radar satellite that photographs the Earth every few days. Because it uses radar rather than a camera, it sees through cloud and works at night which is essential in a monsoon climate. Radar reflects differently off flooded ground than off a growing rice plant. Tracking that signal across a season reveals when a field was flooded, when it was planted, and how the crop grew. The result starts as a grid of 10 × 10 m squares, each with its own estimate. Those squares are then averaged within each commune boundary to produce the maps shown here.</p></div>
-<p class="fund">Funded by the European Union. Views and opinions expressed are those of the author(s) only and do not necessarily reflect those of the European Union. Neither the European Union nor the granting authority can be held responsible for them.</p>
-<table class="cred"><tr><th>Data</th><td><a href="https://www.vietsco.org/">VietSCO</a>, CESBIO, GlobEO</td></tr><tr><th>Content</th><td>ACROSS</td></tr></table></div></div></footer>
+    <!-- SALTWATER INTRUSION -->
+    <section id="salt" class="rule-top">
+      <hr class="rule" />
+      <h2>Saltwater Intrusion</h2>
+      <div class="duo">
+        <div
+          class="ill"
+          data-label="Illustration: farmer with hoe (assets/farmer-hoe.png)"
+          style="--ar: 0.9"
+        >
+          <img data-img="farmerHoe" alt="Farmer" />
+        </div>
+        <div>
+          <p>
+            <b>Saltwater Intrusion (SWI)</b> is the movement of
+            <b>saline water into inland freshwater resources</b>. This natural phenomenon is an
+            outcome of the interaction between upstream water flowing down the river and salt water
+            pushed inland by ocean tides (as cited in
+            <a href="https://doi.org/10.1016/j.scitotenv.2021.148651">Ho, 2021</a>).
+          </p>
+          <p>
+            The map below shows <b>2 salinity isolines</b> (<i
+              >a line that connects things with the same value</i
+            >), one is the <b>2016 observed salinity isoline</b> and the other is the
+            <b>“worst case” scenario</b>. The “worst case” is a modeled future for the year 2040 in
+            which everything goes wrong at once: global warming reaches an extreme 3–4°C, every
+            sluice gate protecting the delta is removed, the land sinks by a further 4%, and
+            riverbeds are cut 3 billion m³ deeper by sand mining and reduced sediment. Under those
+            conditions, salt water pushes far further inland than the 2016 line. It shows how far
+            the boundary could end up, where farming could no longer rely on fresh water (see more
+            in: <a href="https://doi.org/10.1038/s43247-021-00208-5">Eslami, 2021</a>).
+          </p>
+        </div>
+      </div>
+      <figure style="margin: 0">
+        <div class="fig map-view" data-label="Web map: salinity isolines">
+          <iframe data-img="salinity" title="Salinity map" loading="lazy"></iframe>
+        </div>
+        <figcaption>
+          Salinity Isolines of 2016 Observed data and of the Worst case scenario, and Rice lost to
+          Saltwater Intrusion
+        </figcaption>
+      </figure>
+      <!-- Communes affected by saltwater intrusion -->
+      <div class="swi-bars" role="group" aria-label="Communes affected by saltwater intrusion">
+        <div class="swi-bar">
+          <div class="swi-head">
+            <span>2016 observed salinity isoline</span><b>209 / 591 communes affected</b>
+          </div>
+          <div
+            class="swi-track"
+            role="progressbar"
+            aria-label="Communes affected in 2016"
+            aria-valuemin="0"
+            aria-valuemax="591"
+            aria-valuenow="209"
+          >
+            <i style="width: 35.4%"></i>
+          </div>
+        </div>
+        <div class="swi-bar">
+          <div class="swi-head">
+            <span>2040 worst-case scenario</span><b>333 / 591 communes affected</b>
+          </div>
+          <div
+            class="swi-track"
+            role="progressbar"
+            aria-label="Communes affected in 2040"
+            aria-valuemin="0"
+            aria-valuemax="591"
+            aria-valuenow="333"
+          >
+            <i style="width: 56.3%"></i>
+          </div>
+        </div>
+      </div>
+      <div class="salt-timeline" aria-label="Timeline of saltwater intrusion events">
+        <h3></h3>
+        <div class="timeline-track">
+          <article class="timeline-item">
+            <span class="timeline-year">2015–2016</span>
+            <p>
+              The drought and saltwater intrusion were reported as the most severe in 100 years.
+            </p>
+          </article>
+          <article class="timeline-item">
+            <span class="timeline-year">2019–2020</span>
+            <p>
+              Increased salinity affected 10 of 13 provinces in the Mekong Delta during the
+              2019–2020 crop season, impacting 58,000 hectares of rice.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
 
-<div id="lb" hidden role="dialog" aria-modal="true"><div class="box"><button id="lbx" aria-label="Close">×</button><h3 id="lbt"></h3><div id="lbs"></div></div></div>
+    <!--CHANGES-->
+    <section id="changes" class="rule-top">
+      <hr class="rule" />
+      <h2>Changes in Cultivation Practices</h2>
+      <p>
+        These maps show how rice cultivation changed across the communes of the Mekong Delta between
+        2018 and 2024, with red and orange areas indicating a decline, green areas indicating an
+        increase, pale cream representing little change or a slight decline, and grey marking
+        communes without rice. The two lines add important context by comparing the extent of salt
+        intrusion observed in 2016 with the worst-case extent predicted for 2040.
+      </p>
+      <div class="tabs" id="chgTabs" role="group" aria-label="Change map">
+        <button type="button" data-view="pctchg" aria-pressed="true">Percent Change</button>
+        <button type="button" data-view="plantareachg" aria-pressed="false">
+          Plant Area Change
+        </button>
+      </div>
+      <div class="chg-text" id="chgtext"></div>
+      <figure style="margin: 0">
+        <div
+          class="fig map-view"
+          id="chgmap"
+          data-label="Web map: changes in cultivation practices"
+        >
+          <iframe
+            data-img="pctchg"
+            class="chg-on"
+            title="Percent Change map"
+            loading="lazy"
+          ></iframe>
+          <iframe data-img="plantareachg" title="Plant Area Change map" loading="lazy"></iframe>
+        </div>
+        <figcaption id="chgcap">Percent Change in cultivation practices, 2018–2024</figcaption>
+      </figure>
+    </section>
 
-<!-- <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script> -->
-<script src="script.js" defer></script>
+    <!-- METHANE EMISSION -->
+    <section id="methane" class="rule-top">
+      <hr class="rule" />
+      <h2>Methane Emission</h2>
+      <div class="duo r">
+        <div>
+          <p>
+            Rice fields are usually kept flooded for most of the growing season. That flooding is
+            good for rice, but underwater soil produces <b>methane,</b> a greenhouse gas, like
+            carbon dioxide but stronger.
+          </p>
+          <p>
+            There are <b>two different ways of managing rice fields:</b><br /><b
+              >Continuous Flooding</b
+            >
+            (CF): the traditional method, where the field stays covered in water almost the entire
+            growing season.<br /><b>Alternate Wetting and Drying</b> (AWD): a newer method where
+            farmers let the field dry out partially between waterings, instead of keeping it flooded
+            all the time.
+          </p>
+        </div>
+        <div class="ill" data-label="Illustration: tractor (assets/tractor.png)" style="--ar: 1.15">
+          <img data-img="tractor" alt="" />
+        </div>
+      </div>
+      <div class="two">
+        <div class="chart">
+          <h3>Total Emission</h3>
+          <svg id="m1" viewBox="0 0 400 330" width="100%"></svg>
+        </div>
+        <div class="chart">
+          <h3>Emission per hectare</h3>
+          <svg id="m2" viewBox="0 0 400 330" width="100%"></svg>
+        </div>
+      </div>
+      <figcaption>
+        Total emission (tons) and emission per hectare (kg/ha) across 11 scenarios from Continuous
+        Flooding to Alternate Wetting and Drying
+      </figcaption>
+      <div class="two" style="margin-top: 20px">
+        <div>
+          <h3>100% Continuous Flooding (0% AWD)</h3>
+          <p>
+            A <b>“worst case”</b> scenario for methane. Every field
+            <b>keeps the traditional flooding</b>, producing the <b>highest emissions</b>, with a
+            dark <b>orange hot spot over An Giang</b>.
+          </p>
+        </div>
+        <div style="text-align: right">
+          <h3>100% Alternate Wetting and Drying</h3>
+          <p>
+            A <b>“best case”</b> scenario, where
+            <b>every field switches to the water-saving AWD method</b>. The An Giang hot spot
+            disappears, replaced by <b>cooler, lighter colors</b> across almost the whole delta.
+          </p>
+        </div>
+      </div>
+      <div class="swipe map-view" id="sw">
+        <div class="fig" data-label="Methane map: 100% AWD">
+          <iframe data-img="methaneAwd" title="AWD map"></iframe>
+        </div>
+        <div class="fig top" data-label="Methane map: 100% continuous flooding">
+          <iframe data-img="methaneCf" title="CF map"></iframe>
+        </div>
+        <span class="tag" style="left: 10px">100% CF</span
+        ><span class="tag" style="right: 10px">100% AWD</span>
+        <div
+          class="bar"
+          id="swh"
+          role="slider"
+          tabindex="0"
+          aria-label="Compare methane maps"
+          aria-valuemin="0"
+          aria-valuemax="100"
+          aria-valuenow="50"
+        >
+          <i></i>
+        </div>
+      </div>
+    </section>
 
-</body>
+    <!-- CONCLUSION -->
+    <section id="conclusion" class="rule-top">
+      <hr class="rule" />
+      <h2>Conclusion</h2>
+      <div class="duo r">
+        <div>
+          <p>
+            Between 2018 and 2024 the Mekong Delta <b>lost rice land unevenly</b>. Every one of the
+            six provinces followed the same shape:
+            <b
+              >steady until about 2021, falling to a low point in 2023, then partly recovering in
+              2024</b
+            >, but none returned to where they started. The losses sit almost exactly where salt
+            water has been reaching the fields.
+          </p>
+          <p>
+            Not all of this decline reflects land lost to farming altogether, but for many communes,
+            it reflects <b>land moving away from rice</b> specifically. As salinity has made rice
+            cultivation harder or impossible in certain areas, farmers have adapted by
+            <b>converting fields to shrimp ponds,</b> or
+            <b>shifting to more salt-tolerant crops like mango and coconut</b>. This rational,
+            deliberate response to a changing environment also means the delta’s agricultural
+            identity is quietly shifting away from rice in the areas hit hardest by salt.
+          </p>
+        </div>
+        <div
+          class="ill"
+          data-label="Illustration: lotus boat (assets/boat-lotus.png)"
+          style="--ar: 1.4; align-self: start"
+        >
+          <img data-img="boatLotus" alt="" />
+        </div>
+      </div>
+      <div class="duo fishing">
+        <div>
+          <div
+            class="ill"
+            data-label="Illustration: fishing boat (assets/boat-fishing.png)"
+            style="--ar: 1.6"
+          >
+            <img data-img="boatFishing" alt="" />
+          </div>
+          <p>
+            The <b>salinity lines make the risk visible in advance</b>. The 2016 line marks land
+            that is already affected; the 2040 worst-case line marks land that is not yet affected
+            but could be, if warming continues, protective gates are removed, and the ground keeps
+            sinking. Communes between the two lines are the ones to plan for now.
+          </p>
+          <p>
+            <b>Rice grown under permanent flooding releases the most methane</b>, and in a delta
+            that’s already losing ground to salt and running short of fresh water, that’s a second
+            pressure the region can’t easily absorb. The fix for both problems is the same one:
+            <b
+              >Alternate Wetting and Drying (AWD), applied under the One-Million Hectare Rice (OMHR)
+              framework, removes the methane hot spot while producing the same amount of rice and
+              using less water</b
+            >. The method that cuts emissions is also the method that helps farms survive.
+          </p>
+        </div>
+      </div>
+    </section>
+    <div class="next" id="next">
+      <div class="nin">
+        <h2>The Next Chapter</h2>
+        <p>
+          Everything above has already occurred. But what happens if nothing changes, how much
+          profit will farmers lose to climate crisis unless there is a shift, where should AWD/OMHR
+          be prioritized, etc? Those are the questions STAR FARM is built to answer.
+        </p>
+        <p>
+          The data portal picks up from 2024 with forecasting on methane emission, labor intensity,
+          profit margin, and more.
+        </p>
+        <p>
+          <a class="btn" href="https://dashboard-star-farm.vercel.app/"
+            >Visit STAR FARM Dashboard</a
+          >
+        </p>
+      </div>
+    </div>
+
+    <!-- ABOUT US -->
+    <footer id="aboutus">
+      <div class="in">
+        <div class="fcol">
+          <h2>About us</h2>
+          <p class="addr">
+            International Joint Laboratory ACROSS – Advanced Computational Research On
+            Sustainability Science<br />5th Floor, A1 Building, Thuy Loi University, 175 Tay Son,
+            Hanoi<br />across@tlu.edu.vn<br /><a href="https://across-lab.org/"
+              >https://across-lab.org/</a
+            >
+          </p>
+          <div class="ill flogos" data-label="Logos (assets/footer-logos.png)" style="--ar: 4">
+            <img data-img="footerLogos" alt="Partner and funder logos" />
+          </div>
+        </div>
+        <div class="fcol">
+          <div class="how">
+            <h3>How the maps are made</h3>
+            <p>
+              These maps come from Sentinel-1, a European radar satellite that photographs the Earth
+              every few days. Because it uses radar rather than a camera, it sees through cloud and
+              works at night which is essential in a monsoon climate. Radar reflects differently off
+              flooded ground than off a growing rice plant. Tracking that signal across a season
+              reveals when a field was flooded, when it was planted, and how the crop grew. The
+              result starts as a grid of 10 × 10 m squares, each with its own estimate. Those
+              squares are then averaged within each commune boundary to produce the maps shown here.
+            </p>
+          </div>
+          <p class="fund">
+            Funded by the European Union. Views and opinions expressed are those of the author(s)
+            only and do not necessarily reflect those of the European Union. Neither the European
+            Union nor the granting authority can be held responsible for them.
+          </p>
+          <table class="cred">
+            <tr>
+              <th>Data</th>
+              <td><a href="https://www.vietsco.org/">VietSCO</a>, CESBIO, GlobEO</td>
+            </tr>
+            <tr>
+              <th>Content</th>
+              <td>ACROSS</td>
+            </tr>
+          </table>
+        </div>
+      </div>
+    </footer>
+
+    <div id="lb" hidden role="dialog" aria-modal="true">
+      <div class="box">
+        <button id="lbx" aria-label="Close">×</button>
+        <h3 id="lbt"></h3>
+        <div id="lbs"></div>
+      </div>
+    </div>
+
+    <!-- <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script> -->
+    <script src="script.js" defer></script>
+  </body>
 </html>
