@@ -84,3 +84,7 @@ body{font:14px/1.4 "gill sans",system-ui,sans-serif;color:#1d2a27}
   .vscale div span:nth-child(even) { display:none; }
 }
 @media (max-width: 760px) { #chgmap { aspect-ratio: 3/4; } }
+/* Desktop: legend boxes side by side */
+@media (min-width: 761px) {
+  #legend { flex-direction: row; align-items: flex-end; gap: 8px; }
+}
