@@ -63,7 +63,7 @@ const CONFIG = {
 
     {
       name: 'Country boundaries',                                 // <<< EDIT: your file
-      url: '/STARFARM_maps_Eng/WebGIS_CroppingIntensity_Data/VietNam_BienGioiQG_Simplified.json',
+      url: '/STARFARM_maps_Eng/WebGIS_Change_Data/WebGIS_Change_Data_PlantAreaChg/VietNam_BienGioiQG_Simplified.json',
       group: 'Legend',
       legend: false,                                 // no legend box for this layer
       legendScale: 1,
@@ -77,7 +77,7 @@ const CONFIG = {
     },
     {
       name: 'Province boundaries',                                // <<< EDIT: your file
-      url: '/STARFARM_maps_Eng/WebGIS_CroppingIntensity_Data/VietNam_TinhThanhLine_Bound_Simplified.json',
+      url: '/STARFARM_maps_Eng/WebGIS_Change_Data/WebGIS_Change_Data_PlantAreaChg/VietNam_TinhThanhLine_Bound_Simplified.json',
       group: 'Legend',
       legend: false,                                 // no legend box for this layer
       minZoom: 7,
@@ -88,29 +88,39 @@ const CONFIG = {
     },
     {
       name: 'Roads',
-      url: '/STARFARM_maps_Eng/WebGIS_Methane_Data/DuongBo.geojson',
+      url: '/STARFARM_maps_Eng/WebGIS_Change_Data/WebGIS_Change_Data_PlantAreaChg/DuongBo.geojson',
       group: 'Legend',
       legend: false,                                 // no legend box for this layer
       minZoom: 10,                                 // hide when zoomed out further than this
       style: { stroke: '#e31a1d33', weight: 1 }
     },
-    {
-      name: '',                                           // <<< EDIT: your commune polygons (clickable)
-      url: '/STARFARM_maps_Eng/WebGIS_CroppingIntensity_Data/WebGIS_CroppingIntensity2018_Simplified.json',
+        {
+      name: '2016 Observed Isoline',
+      url: '/STARFARM_maps_Eng/WebGIS_Change_Data/WebGIS_Change_Data_PlantAreaChg/ObservedIsoline.geojson',
       group: 'Legend',
-      legend: false,
-      style: { fill: '#00000000', fillOp: 0.4, stroke: '#00000011', weight: 1 },
-      // label: 'NAME_3',                                         // uncomment to print commune names on the map
-      popup: {                                                    // <<< EDIT: property name in your file : label shown to viewers
-        tenXa: 'Commune',
-        tenTinh: 'Province',
-        MEAN: 'Cropping Intensity (2018)',
-      },
-      highlight: { fill: '#ffd500c3', fillOp: 0.45, stroke: '#e3be05c4', weight: 2 }   // colour of the selected commune
+      minZoom: 10,                                 // hide when zoomed out further than this
+      style: { stroke: '#ff7f00', weight: 1.75 }
     },
     {
-      name: 'Cropping Intensity per Commune',
-      tiles: '/STARFARM_maps_Eng/WebGIS_CroppingIntensity_Data/WebGIS_CroppingIntensity_Tile2018/{z}/{x}/{y}.png',     // <<< your XYZ tiles folder
+      name: '2040 Predicted Worst case Isoline',
+      url: '/STARFARM_maps_Eng/WebGIS_Change_Data/WebGIS_Change_Data_PlantAreaChg/WorstcaseIsoline.geojson',
+      group: 'Legend',
+      minZoom: 10,                                 // hide when zoomed out further than this
+      style: { stroke: '#e31a1c', weight: 1.75 }
+    },
+    {
+      name: '',                                           // <<< EDIT: your commune polygons (clickable)
+      url: '/STARFARM_maps_Eng/WebGIS_Change_Data/WebGIS_Change_Data_PlantAreaChg/WebGIS_Change_PlantAreaChg_Simplified.json',
+      legendTitle: 'Plant Area Change (%)',
+      style: { gradField: 'PCT_CHG', fill: '#e6e6e600', fillOp: 0.85, stroke: '#00000011', weight: 1,
+        stops: [[-100,'#d73027'], [-80,'#e54d35'], [-60,'#fa8a55'], [-40,'#fdc27f'], [-20,'#fee2b9'],
+                [-5,'#fdf0da'], [0,'#dde6c6'], [10,'#7db66c'], [20,'#469a35']] },
+      popup: { tenXa: 'Commune', tenTinh: 'Province', Plantareachg: 'Plant Area Change (%)' },
+      highlight: { gradField: null, fill: '#fe85fec3', fillOp: 0.45, stroke: '#fe85fee0', weight: 2 }
+    },
+    {
+      name: 'Plant Area Change (%)',                                           // <<< EDIT: your XYZ tiles folder
+      tiles: '/STARFARM_maps_Eng/WebGIS_Change_Data/WebGIS_Change_Data_PlantAreaChg/WebGIS_Change_Data_PlantAreaChg_Tiles/{z}/{x}/{y}.png',     // <<< your XYZ tiles folder
       maxNativeZoom: 14,                          // the Maximum zoom you chose in QGIS
       legendRamp: { ramp: 'CI', low: 'Low', high: 'High' },
       style: { opacity: 0.9 }
@@ -158,10 +168,18 @@ function rampColor(name, t, rev) {
 let ZS = 1;                                        // dash scale: 1 at zoom 9 and closer, smaller when zoomed out (line looks almost continuous)
 const zscale = z => Math.min(1, Math.max(0.3, (z - 3) / 6));
 const scaleDash = (d, k) => d.split(/\s+/).map(v => +(v * k).toFixed(2)).join(' ');
+function stopColor(stops, v) {
+  if (v == null || v === '' || isNaN(v)) return null;          // no data
+  v = Math.min(stops[stops.length - 1][0], Math.max(stops[0][0], +v));
+  const i = Math.max(1, stops.findIndex(s => s[0] >= v));
+  const [v0, c0] = stops[i - 1], [v1, c1] = stops[i];
+  const a = hex2rgb(c0), b = hex2rgb(c1), t = (v - v0) / (v1 - v0);
+  return 'rgb(' + a.map((x, k) => Math.round(x + (b[k] - x) * t)).join(',') + ')';
+}
 function featStyle(s, f) {
   const line = /Line/.test(f.geometry.type), cat = !!s.field;
-  const c = cat ? (s.colors[f.properties[s.field]] || '#999999') : s.fill;
-  return { color: line && cat ? c : s.stroke, weight: s.weight, opacity: s.strokeOp, dashArray: s.dash ? scaleDash(s.dash, s.zoomDash === false ? 1 : ZS) : null, dashOffset: s.offset != null ? String(s.offset * (s.zoomDash === false ? 1 : ZS)) : null, lineCap: s.cap || 'round', fillColor: c, fillOpacity: s.fillOp };
+  const c = s.gradField ? (stopColor(s.stops, f.properties[s.gradField]) || s.fill)
+        : cat ? (s.colors[f.properties[s.field]] || '#999999') : s.fill;  return { color: line && cat ? c : s.stroke, weight: s.weight, opacity: s.strokeOp, dashArray: s.dash ? scaleDash(s.dash, s.zoomDash === false ? 1 : ZS) : null, dashOffset: s.offset != null ? String(s.offset * (s.zoomDash === false ? 1 : ZS)) : null, lineCap: s.cap || 'round', fillColor: c, fillOpacity: s.fillOp };
 }
 
 let MAP, ACTIVE = null;
@@ -348,7 +366,13 @@ async function build(l, pane) {
 
 function legendHTML(l) {
   const s = l.style;
-  if (l.tiles && l.legendRamp) return `<div class="lg"><b>${esc(l.name)}</b><i class="bar" style="background:linear-gradient(to right,${[0, .25, .5, .75, 1].map(t => rampColor(l.legendRamp.ramp, t)).join(',')})"></i><div class="rng"><span>0</span><span>3</span></div></div>`;
+  if (s.stops) {
+    const lo = s.stops[0][0], hi = s.stops[s.stops.length - 1][0];
+    const grad = [...s.stops].reverse().map(([v, c]) => `${c} ${(hi - v) / (hi - lo) * 100}%`).join(',');
+    let ticks = '';
+    for (let v = hi; v >= lo; v -= 20) ticks += `<span>${v}</span>`;
+    return `<div class="lg"><b>${esc(l.legendTitle)}</b><div class="vscale"><i style="background:linear-gradient(${grad})"></i><div>${ticks}</div></div></div>`;
+  }
   if (l.tiles || l.vector) return '';
   if (l.gr && s.classes) return `<div class="lg">${l.name ? '<b>' + esc(l.name) + '</b>' : ''}${Object.entries(s.classes).map(([k, c]) => `<div><span class="sym"><i class="sw" style="background:${c.color}"></i></span>${esc(c.label || k)}</div>`).join('')}</div>`;
   if (l.gr) return `<div class="lg"><b>${esc(l.name)}</b><i class="bar" style="background:linear-gradient(to right,${[0, .25, .5, .75, 1].map(t => rampColor(s.ramp, t, s.rev)).join(',')})"></i><div class="rng"><span>0</span><span>3</span></div></div>`;

@@ -52,8 +52,8 @@ const IMG = {
   methaneAwd: "/STARFARM_maps_Eng/WebGIS_Methane/WebGIS_Methane_Scen11/index_me11.html", // 100% AWD (right)
 
   /* Changes in Cultivation Practices maps */
-  pctchg: "/STARFARM_maps_Eng/WebGIS_Change/WebGIS_Change_PctChg/index_pctchg_v2.html",
-  plantareachg: "/STARFARM_maps_Eng/WebGIS_Change/WebGIS_Change_PlantAreaChg/index_pac.html",
+  pctchg: "/STARFARM_maps_Eng/WebGIS_Change/WebGIS_Change_PctChg_v2/index_pctchg_v2.html",
+  plantareachg: "/STARFARM_maps_Eng/WebGIS_Change/WebGIS_Change_PlantAreaChg_v2/index_pac_v2.html",
 
   /* Total Crop Surface maps, one per province */
   province: {
