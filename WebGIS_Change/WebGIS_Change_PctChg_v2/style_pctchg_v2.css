@@ -73,7 +73,14 @@ body{font:14px/1.4 "gill sans",system-ui,sans-serif;color:#1d2a27}
 @media (max-width:760px) { #legend .vscale { height:110px; } }
 
 /* Desktop: legend boxes side by side, ramp without swatches */
-@media (min-width: 761px) {
-  #legend { flex-direction: row; align-items: flex-end; gap: 8px; }
-  .rp-rows .sym { display: none; }          /* hide the colour squares, keep the ramp + names */
+#legend .vscale { display:flex; gap:8px; margin:6px 0 0; height:min(375px,38vh); }
+.vscale i { width:26px; border:1px solid #0003; background:linear-gradient(to bottom, var(--g)); }
+.vscale div { display:flex; flex-direction:column; justify-content:space-between; font-size:12px; }
+
+@media (max-width:760px) {
+  #legend .vscale { flex-direction:column; gap:2px; height:auto; margin:2px 0 0; }
+  .vscale i { width:170px; height:10px; background:linear-gradient(to left, var(--g)); }
+  .vscale div { flex-direction:row-reverse; width:170px; font-size:11px; }
+  .vscale div span:nth-child(even) { display:none; }
 }
+@media (max-width: 760px) { #chgmap { aspect-ratio: 3/4; } }

@@ -371,7 +371,7 @@ function legendHTML(l) {
     const grad = [...s.stops].reverse().map(([v, c]) => `${c} ${(hi - v) / (hi - lo) * 100}%`).join(',');
     let ticks = '';
     for (let v = hi; v >= lo; v -= 20) ticks += `<span>${v}</span>`;
-    return `<div class="lg"><b>${esc(l.legendTitle)}</b><div class="vscale"><i style="background:linear-gradient(${grad})"></i><div>${ticks}</div></div></div>`;
+    return `<div class="lg"><b>${esc(l.legendTitle)}</b><div class="vscale"><i style="--g:${grad}"></i><div>${ticks}</div></div></div>`;
   }
   if (l.tiles || l.vector) return '';
   if (l.gr && s.classes) return `<div class="lg">${l.name ? '<b>' + esc(l.name) + '</b>' : ''}${Object.entries(s.classes).map(([k, c]) => `<div><span class="sym"><i class="sw" style="background:${c.color}"></i></span>${esc(c.label || k)}</div>`).join('')}</div>`;
