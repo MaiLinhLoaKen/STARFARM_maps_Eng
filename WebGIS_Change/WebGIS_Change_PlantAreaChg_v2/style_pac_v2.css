@@ -87,4 +87,4 @@ body{font:14px/1.4 "gill sans",system-ui,sans-serif;color:#1d2a27}
 /* Desktop: legend boxes side by side */
 @media (min-width: 761px) {
   #legend { flex-direction: row; align-items: flex-end; gap: 8px; }
-}
+} 
