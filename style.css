@@ -13,8 +13,7 @@
     - Mobile / tablet adjustments for the sections above
     - Later additions ("StoryMap refinements"): farmer quote, timeline,
       map expand button, click-to-interact cover, share box,
-      Saltwater Intrusion bars, Changes-in-Cultivation map switcher, 
-      Illustration in Total Crop Surface
+      Saltwater Intrusion bars, Changes-in-Cultivation map switcher
 
    NOTE: rules are in cascade order; a later rule can override an earlier one
    (for example .chart, .swipe and the mobile @media blocks appear more than
@@ -87,10 +86,6 @@ html {
 }
 * {
   box-sizing: border-box;
-}
-html,
-body {
-  overflow-x: clip;
 }
 body {
   margin: 0;
@@ -753,7 +748,6 @@ footer .addr {
   font-size: 14px;
   line-height: 1.5;
   margin: 0 0 28px;
-  overflow-wrap: anywhere;
 }
 footer .how {
   text-align: right;
@@ -1165,7 +1159,6 @@ footer .fund {
 }
 .map-view {
   cursor: zoom-in;
-  touch-action: pan-y;
 }
 .map-expand {
   position: absolute;
@@ -1670,67 +1663,51 @@ footer .fund {
   z-index: 4;
 }
 
-
-/* Let grid columns shrink so wide content can't push the page sideways */
-.about > *,
-.duo > *,
-.two > *,
-footer .in > * {
-  min-width: 0;
-}
 /* ============================================================
-   TOTAL CROP SURFACE INTRO: text left, picture right (desktop);
-   picture below the text and above the buttons (mobile)
+   TOTAL CROP SURFACE INTRO (text + picture + province buttons)
+   Phone / tablet (default): one column in HTML order:
+       heading, text, PICTURE, buttons
+   Desktop (1000px and wider): text on the left, picture on the right.
    ============================================================ */
-.crop-intro {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); /* text | picture */
-  /* the two 1fr rows centre the text column against the taller picture */
-  grid-template-rows: auto 1fr auto auto auto 1fr;
-  column-gap: 56px;
-}
-.crop-intro > .rule {
-  grid-column: 1 / -1;
+.crop-intro > .crop-pic {
   width: 100%;
-}
-.crop-intro > h2 {
-  grid-column: 1;
-  grid-row: 3;
-}
-.crop-intro > p {
-  grid-column: 1;
-  grid-row: 4;
+  max-width: 420px;
+  margin: 8px auto 0;
 }
 .crop-intro > .tabs {
-  grid-column: 1;
-  grid-row: 5;
-  justify-content: flex-start; /* buttons start at the left edge of the text */
-}
-.crop-intro > .crop-pic {
-  grid-column: 2;
-  grid-row: 2 / 7;
-  align-self: center;
+  justify-content: center;
 }
 
-/* Tablet and phone: one column, in HTML order (heading, text, picture, buttons) */
-@media (max-width: 999px) {
+@media (min-width: 1000px) {
   .crop-intro {
-    grid-template-columns: minmax(0, 1fr);
-    grid-template-rows: none;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); /* text | picture */
+    /* the two 1fr rows centre the text column against the taller picture */
+    grid-template-rows: auto 1fr auto auto auto 1fr;
+    column-gap: 56px;
   }
-  .crop-intro > h2,
-  .crop-intro > p,
-  .crop-intro > .tabs,
-  .crop-intro > .crop-pic {
-    grid-column: 1;
-    grid-row: auto;
-  }
-  .crop-intro > .crop-pic {
+  .crop-intro > .rule {
+    grid-column: 1 / -1;
     width: 100%;
-    max-width: 420px;
-    margin: 8px auto 0;
+  }
+  .crop-intro > h2 {
+    grid-column: 1;
+    grid-row: 3;
+  }
+  .crop-intro > p {
+    grid-column: 1;
+    grid-row: 4;
   }
   .crop-intro > .tabs {
-    justify-content: center;
+    grid-column: 1;
+    grid-row: 5;
+    justify-content: flex-start;
+  }
+  .crop-intro > .crop-pic {
+    grid-column: 2;
+    grid-row: 2 / 7;
+    align-self: center;
+    max-width: none;
+    margin: 0;
   }
 }
