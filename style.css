@@ -1664,49 +1664,50 @@ footer .fund {
 }
 
 /* ============================================================
-   TOTAL CROP SURFACE INTRO (text + picture + province buttons)
-   Phone / tablet (default): one column in HTML order:
-       heading, text, PICTURE, buttons
-   Desktop (1000px and wider): text on the left, picture on the right.
+   TOTAL CROP SURFACE INTRO: text, picture, province buttons
    ============================================================ */
-.crop-intro > .crop-pic {
+.crop-about {
+  display: grid;
+  gap: 24px 56px; /* space between rows | between columns */
+  align-items: center;
+  /* phone / tablet: one column, in this order */
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas:
+    "text"
+    "pic"
+    "tabs";
+}
+.crop-text {
+  grid-area: text;
+}
+.crop-pic {
+  grid-area: pic;
   width: 100%;
   max-width: 420px;
-  margin: 8px auto 0;
+  margin: 0 auto;
 }
-.crop-intro > .tabs {
+.crop-about .tabs {
+  grid-area: tabs;
   justify-content: center;
+  margin: 0;
 }
 
+/* desktop: text and buttons on the left, picture on the right */
 @media (min-width: 1000px) {
-  .crop-intro {
-    display: grid;
+  .crop-about {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); /* text | picture */
-    /* the two 1fr rows centre the text column against the taller picture */
-    grid-template-rows: auto 1fr auto auto auto 1fr;
-    column-gap: 56px;
+    grid-template-areas:
+      "text pic"
+      "tabs pic";
   }
-  .crop-intro > .rule {
-    grid-column: 1 / -1;
-    width: 100%;
+  .crop-text {
+    align-self: end;
   }
-  .crop-intro > h2 {
-    grid-column: 1;
-    grid-row: 3;
-  }
-  .crop-intro > p {
-    grid-column: 1;
-    grid-row: 4;
-  }
-  .crop-intro > .tabs {
-    grid-column: 1;
-    grid-row: 5;
+  .crop-about .tabs {
+    align-self: start;
     justify-content: flex-start;
   }
-  .crop-intro > .crop-pic {
-    grid-column: 2;
-    grid-row: 2 / 7;
-    align-self: center;
+  .crop-pic {
     max-width: none;
     margin: 0;
   }

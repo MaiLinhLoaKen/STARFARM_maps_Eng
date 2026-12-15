@@ -146,23 +146,32 @@
     </section>
 
     <!-- TOTAL CROP SURFACE -->
-    <section id="crop" class="rule-top">
-      <hr class="rule" />
-      <h2>Total Crop Surface</h2>
-      <p>
-        Total crop surface refers to the <b>amount of land actively planted with crops</b>, measured
-        in km², for a given province in a given year. A decline in this figure indicates that land
-        was left idle, converted to shrimp ponds or residential use, or affected by drought and
-        salinity. An increase indicates that land has returned to agricultural production.
-      </p>
-      <div
-        class="ill crop-pic"
-        data-label="Illustration: farmer planting rice (assets/crop-farmer.png)"
-        style="--ar: 1">
-        <img data-img="cropFarmer" alt="" />
-      </div>
-      <div class="tabs" id="tabs" role="group" aria-label="Province"></div>
-    </section>
+     <section id="crop" class="rule-top">
+        <hr class="rule" />
+
+        <div class="crop-about">
+          <div class="crop-text">
+            <h2>Total Crop Surface</h2>
+            <p>
+              Total crop surface refers to the <b>amount of land actively planted with crops</b>, measured
+              in km², for a given province in a given year. A decline in this figure indicates that land
+              was left idle, converted to shrimp ponds or residential use, or affected by drought and
+              salinity. An increase indicates that land has returned to agricultural production.
+            </p>
+          </div>
+
+          <div
+            class="ill crop-pic"
+            data-label="Illustration: farmer planting rice (assets/crop-farmer.png)"
+            style="--ar: 1"
+          >
+            <img data-img="cropFarmer" alt="" />
+          </div>
+
+          <div class="tabs" id="tabs" role="group" aria-label="Province"></div>
+        </div>
+      </section>
+
     <div class="crop">
       <div class="fig bg map-view" data-label="Map: selected province highlighted">
         <iframe id="pmap" title="Province map"></iframe>
