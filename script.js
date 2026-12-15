@@ -35,7 +35,8 @@ const IMG = {
   qr: "/STARFARM_maps_Eng/StoryMap_Photo/starfarm_maps_qr.png", // QR code in the share box
 
   /* Illustrations */
-  farmer: "/STARFARM_maps_Eng/StoryMap_Photo/TrongLua6.png", // farmer planting rice
+  farmer: "/STARFARM_maps_Eng/StoryMap_Photo/TrongLua6.png",
+  cropFarmer: "/STARFARM_maps_Eng/StoryMap_Photo/TrongLua5.png", // farmer planting rice
   farmerHoe: "/STARFARM_maps_Eng/StoryMap_Photo/TrongLua7.png", // farmer hoeing
   tractor: "/STARFARM_maps_Eng/StoryMap_Photo/xekeo.png",
   boatLotus: "/STARFARM_maps_Eng/StoryMap_Photo/LotusHarvest.png", // lotus harvest
