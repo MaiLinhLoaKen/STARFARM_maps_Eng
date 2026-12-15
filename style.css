@@ -87,6 +87,10 @@ html {
 * {
   box-sizing: border-box;
 }
+html,
+body {
+  overflow-x: clip;
+}
 body {
   margin: 0;
   background: var(--bg);
@@ -748,6 +752,7 @@ footer .addr {
   font-size: 14px;
   line-height: 1.5;
   margin: 0 0 28px;
+  overflow-wrap: anywhere;
 }
 footer .how {
   text-align: right;
@@ -1159,6 +1164,7 @@ footer .fund {
 }
 .map-view {
   cursor: zoom-in;
+  touch-action: pan-y;
 }
 .map-expand {
   position: absolute;
@@ -1661,4 +1667,13 @@ footer .fund {
 }
 #chgmap .map-expand {
   z-index: 4;
+}
+
+
+/* Let grid columns shrink so wide content can't push the page sideways */
+.about > *,
+.duo > *,
+.two > *,
+footer .in > * {
+  min-width: 0;
 }
