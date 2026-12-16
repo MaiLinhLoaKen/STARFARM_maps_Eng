@@ -1721,7 +1721,7 @@ footer .fund {
    CHANGES IN CULTIVATION PRACTICES: text left, map right
    ============================================================ */
 #changes {
-  max-width: 1400px; /* wider than the default 1060px, like your mockup */
+  max-width: 1200px; /* wider than the default 1060px, like your mockup */
 }
 
 /* phone / tablet: one column (summary, buttons, description, map) */
