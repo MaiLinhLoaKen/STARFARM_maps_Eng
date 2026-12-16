@@ -351,10 +351,21 @@
 
         <!-- RIGHT COLUMN: the map. Keep your existing <figure> exactly as it is -->
         <figure style="margin: 0">
-          ... your existing map box, the two iframes and the figcaption ...
-        </figure>
+          <div
+            class="fig map-view"
+            id="chgmap"
+            data-label="Web map: changes in cultivation practices">
+            <iframe
+              data-img="pctchg"
+              class="chg-on"
+              title="Percent Change map"
+              loading="lazy">
+            </iframe>
+            <iframe data-img="plantareachg" title="Plant Area Change map" loading="lazy"></iframe>
+          </div>
+          <figcaption id="chgcap">Percent Change in cultivation practices, 2018–2024</figcaption>        
+      </figure>
       </div>
-    </section>
 
     <!-- METHANE EMISSION -->
     <section id="methane" class="rule-top">
