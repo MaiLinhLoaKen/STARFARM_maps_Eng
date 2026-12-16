@@ -1745,6 +1745,6 @@ footer .fund {
     grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
   }
   #chgmap {
-    aspect-ratio: 4 / 3;
+    aspect-ratio: 4 / 4;
   }
 }
