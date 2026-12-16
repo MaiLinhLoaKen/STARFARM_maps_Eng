@@ -49,6 +49,9 @@ html {
   scroll-padding-top: calc(var(--nav-h, 50px) + env(safe-area-inset-top, 0px));
   scroll-behavior: smooth;
 }
+:root {
+  color-scheme: only light;
+}
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     --bg: #0e1a1a;
