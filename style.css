@@ -244,6 +244,7 @@ h2 {
 /* ============================================================
    SEPARATORS
    ============================================================ */
+/*
 .rule {
   border: 0;
   height: 7px;
@@ -254,7 +255,7 @@ h2 {
 }
 .rule-top {
   padding-top: 0;
-}
+}*/
 .lang-switch {
   position: relative; /* the share box is placed under the button */
   display: flex;
