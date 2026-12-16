@@ -1100,11 +1100,11 @@ addEventListener("keydown", (e) => {
   const VIEWS = {
     pctchg: {
       caption: "Percent Change in cultivation practices, 2018–2024",
-      html: "<p>In the Percent Change view, rice cultivation declined across much of the mapped region, although the change appears fairly modest in most communes. The most severe losses are clustered in the central-eastern delta, between and around the main river branches, while gains are concentrated in the northwest, with smaller pockets in the north and near the southern coast. Interestingly, many of the sharpest declines lie well inland of the 2016 salinity line, which suggests that salinity alone is unlikely to explain the shift and that factors such as higher returns from fruit orchards, changes in water management and land-use policy may also have played a part.</p>",
+      html: "<p>This map shows how much rice farming rose or fell compared with each commune’s own level in 2018. It helps you see which communes changed most for their size. A small commune can show a strong colour even if the area involved is modest. Most communes saw a fairly modest decline. The heaviest falls are in the central-east, around the main river branches, while gains are mostly in the northwest, with smaller pockets in the north and near the southern coast.</p>",
     },
     plantareachg: {
       caption: "Plant Area Change in cultivation practices, 2018–2024",
-      html: "<p>The Plant Area Change view reveals a broadly similar pattern, with concentrated losses in the central-east and a large block of gains in the northwest, but it also shows stronger increases in a few northern and southeastern communes. These differences indicate that our understanding of an individual commune depends partly on how the change in rice cultivation is measured. From a geographical perspective, the northwest (roughly the Long Xuyen Quadrangle) is notable because rice held steady or expanded even in some areas near the coast, possibly thanks to dikes, sluice gates and canals that supply fresh water and limit salt intrusion. In the central-east, by contrast, conversion to perennial fruit trees is a likely explanation for the losses. Such a change is harder to reverse than a switch between annual crops, since orchards take years to mature and can themselves be sensitive to salt.</p>",
+      html: "<p>This map looks at how much planted rice area each commune gained or lost. It helps you see where the changes matter most for the total amount of rice land. The broad pattern is similar, with losses concentrated in the central-east and a large block of gains in the northwest. It also shows stronger increases in a few northern and southeastern communes.</p>",
     },
   };
 
