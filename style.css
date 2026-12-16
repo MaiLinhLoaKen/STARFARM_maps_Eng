@@ -244,7 +244,6 @@ h2 {
 /* ============================================================
    SEPARATORS
    ============================================================ */
-/*
 .rule {
   border: 0;
   height: 7px;
@@ -255,7 +254,7 @@ h2 {
 }
 .rule-top {
   padding-top: 0;
-}*/
+}
 .lang-switch {
   position: relative; /* the share box is placed under the button */
   display: flex;
@@ -264,7 +263,7 @@ h2 {
   gap: 8px;
   margin: 28px 0 0;
 }
-/*.partners {
+.partners {
   text-align: center;
   font-style: italic;
 }
@@ -275,7 +274,7 @@ h2 {
   font-style: italic;
   font-size: 14px;
   line-height: 1.9;
-}*/
+}
 /* ============================================================
    VIETNAM MEKONG DELTA: STATS
    ============================================================ */
