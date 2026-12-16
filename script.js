@@ -1100,11 +1100,11 @@ addEventListener("keydown", (e) => {
   const VIEWS = {
     pctchg: {
       caption: "Percent Change in cultivation practices, 2018–2024",
-      html: "<p>This map shows how much rice farming rose or fell compared with each commune’s own level in 2018. It helps you see which communes changed most for their size. A small commune can show a strong colour even if the area involved is modest. Most communes saw a fairly modest decline. The heaviest falls are in the central-east, around the main river branches, while gains are mostly in the northwest, with smaller pockets in the north and near the southern coast.</p>",
+      html: `<p><span class="kick">This map shows how much rice farming rose or fell compared with each commune’s own level in 2018. It helps you see which communes changed most for their size. A small commune can show a strong colour even if the area involved is modest. Most communes saw a fairly modest decline. The heaviest falls are in the central-east, around the main river branches, while gains are mostly in the northwest, with smaller pockets in the north and near the southern coast.</span></p>`,
     },
     plantareachg: {
       caption: "Plant Area Change in cultivation practices, 2018–2024",
-      html: "<p>This map looks at how much planted rice area each commune gained or lost. It helps you see where the changes matter most for the total amount of rice land. The broad pattern is similar, with losses concentrated in the central-east and a large block of gains in the northwest. It also shows stronger increases in a few northern and southeastern communes.</p>",
+      html: `<p><span class="kick">This map looks at how much planted rice area each commune gained or lost. It helps you see where the changes matter most for the total amount of rice land. The broad pattern is similar, with losses concentrated in the central-east and a large block of gains in the northwest. It also shows stronger increases in a few northern and southeastern communes.</span></p>`,
     },
   };
 

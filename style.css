@@ -13,7 +13,8 @@
     - Mobile / tablet adjustments for the sections above
     - Later additions ("StoryMap refinements"): farmer quote, timeline,
       map expand button, click-to-interact cover, share box,
-      Saltwater Intrusion bars, Changes-in-Cultivation map switcher
+      Saltwater Intrusion bars, Changes-in-Cultivation map switcher, 
+      Changes in Cultivation Practices section layout
 
    NOTE: rules are in cascade order; a later rule can override an earlier one
    (for example .chart, .swipe and the mobile @media blocks appear more than
@@ -1713,5 +1714,40 @@ footer .fund {
   .crop-pic {
     max-width: none;
     margin: 0;
+  }
+}
+
+/* ============================================================
+   CHANGES IN CULTIVATION PRACTICES: text left, map right
+   ============================================================ */
+#changes {
+  max-width: 1400px; /* wider than the default 1060px, like your mockup */
+}
+.kick {
+  text-transform: uppercase; /* the capitalised lead-in phrases */
+}
+
+/* phone / tablet: one column (summary, buttons, description, map) */
+.chg-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 24px 60px; /* row gap | column gap */
+  align-items: start;
+}
+.chg-summary {
+  margin-top: 0;
+}
+.chg-side .tabs {
+  justify-content: flex-start; /* buttons start at the left edge of the text */
+  margin: 20px 0;
+}
+
+/* desktop: narrow text column, wide map column */
+@media (min-width: 1000px) {
+  .chg-layout {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  }
+  #chgmap {
+    aspect-ratio: 4 / 3;
   }
 }
