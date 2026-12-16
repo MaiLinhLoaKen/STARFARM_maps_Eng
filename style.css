@@ -1723,9 +1723,6 @@ footer .fund {
 #changes {
   max-width: 1400px; /* wider than the default 1060px, like your mockup */
 }
-.kick {
-  text-transform: uppercase; /* the capitalised lead-in phrases */
-}
 
 /* phone / tablet: one column (summary, buttons, description, map) */
 .chg-layout {
