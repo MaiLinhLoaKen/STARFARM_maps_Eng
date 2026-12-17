@@ -163,7 +163,7 @@ const CONFIG = {
       url: '/STARFARM_maps_Eng/WebGIS_SWI_Data/IntrudedDifference.geojson',
       group: 'Legend',                        
       style: { 
-        fill: '#e31a1daf', fillOp: 0.4, stroke: '#e31a1c', weight: 1,
+        fill: '#e31a1d8f', fillOp: 0.4, stroke: '#e31a1dea', weight: 1,
         pattern: { type: 'dots', dir: '/', size: 5, width: 2.5, base: 0.15 } 
       },
       label: 'NAME_2',
