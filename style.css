@@ -1748,3 +1748,37 @@ footer .fund {
     aspect-ratio: 4 / 4;
   }
 }
+
+/* ============================================================
+   "BACK TO HOME PAGE" LINK in the top-left corner of the title card
+   ============================================================ */
+.hero {
+  position: relative; /* lets the link sit in the corner of the title card */
+}
+.hero-home {
+  position: absolute;
+  top: calc(16px + env(safe-area-inset-top, 0px));
+  left: calc(20px + env(safe-area-inset-left, 0px));
+  z-index: 1;
+  padding: 7px 16px;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.35);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.3;
+  text-decoration: none;
+  text-shadow: none;
+  backdrop-filter: blur(4px);
+  transition: background 0.15s;
+}
+.hero-home:hover,
+.hero-home:focus-visible {
+  background: rgba(0, 0, 0, 0.6);
+}
+@media (max-width: 760px) {
+  .hero-home {
+    font-size: 13px;
+    padding: 6px 13px;
+  }
+}

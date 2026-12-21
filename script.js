@@ -18,6 +18,7 @@
    14. Expand / retract buttons for maps
    15. Share button
    16. Changes in Cultivation Practices: view buttons
+   17. Add Back button
    ============================================================ */
 
 /* ============================================================
@@ -1124,4 +1125,66 @@ addEventListener("keydown", (e) => {
     if (button) showView(button.dataset.view);
   });
   showView("pctchg"); // show the first view on load
+})();
+
+/* ============================================================
+   17. BACK BUTTON: first press returns to the title card,
+       second press goes back to the previous page
+   ============================================================ */
+(function setupBackToTitleCard() {
+  const titleCard = $(".hero");
+
+  // true while the extra history entry (our "marker") exists
+  let hasMarker = !!(history.state && history.state.story);
+  // true while the page is scrolling back up to the title card after a Back press
+  let returning = false;
+
+  // "away" = the title card has mostly scrolled out of view
+  const isAwayFromTitleCard = () => titleCard.getBoundingClientRect().bottom < innerHeight * 0.5;
+
+  /* Add ONE extra history entry the first time the reader has left the title card.
+     Chrome ignores entries added before the reader has clicked, tapped or pressed a key
+     on the page, so we also wait for that. */
+  function addMarker() {
+    if (returning) {
+      if (!isAwayFromTitleCard()) returning = false; // arrived: the next scroll down adds a marker again
+      return;
+    }
+    if (hasMarker || !isAwayFromTitleCard()) return;
+    if (navigator.userActivation && !navigator.userActivation.hasBeenActive) return;
+    history.pushState({ story: true }, "");
+    hasMarker = true;
+  }
+  addEventListener("scroll", oncePerFrame(addMarker), { passive: true });
+  ["pointerdown", "pointerup", "keydown"].forEach((type) =>
+    addEventListener(type, addMarker, { passive: true }),
+  );
+
+  /* The Back button was pressed (or Forward) */
+  addEventListener("popstate", (e) => {
+    hasMarker = !!(e.state && e.state.story);
+    if (hasMarker) return; // moved forward onto our marker again: nothing to do
+    if (isAwayFromTitleCard()) {
+      returning = true; // do not add a new marker while scrolling up
+      setTimeout(() => (returning = false), 2500); // safety net
+      // first Back: return to the title card. Wait one frame, because Chrome restores the old
+      // scroll position right after Back and would otherwise cancel this scroll.
+      requestAnimationFrame(() => scrollTo({ top: 0, behavior: "smooth" }));
+    } else {
+      history.back(); // already on the title card: carry on to the previous page
+    }
+  });
+
+  /* The navigation bar links scroll the page without adding a history entry
+     (a normal #link would add one per click and break the "Back twice" rule).
+     Smooth scrolling and the offset under the nav bar come from the CSS (html rule). */
+  $$("header nav a").forEach((link) => {
+    link.addEventListener("click", (e) => {
+      if (e.button !== 0 || e.ctrlKey || e.metaKey || e.shiftKey) return; // let "open in new tab" work
+      const target = $(link.getAttribute("href"));
+      if (!target) return;
+      e.preventDefault();
+      target.scrollIntoView();
+    });
+  });
 })();
