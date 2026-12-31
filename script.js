@@ -1101,7 +1101,7 @@ addEventListener("keydown", (e) => {
   const VIEWS = {
     pctchg: {
       caption: "Percent Change in cultivation practices, 2018–2024",
-      html: `<p><span class="kick">This map shows how much rice farming rose or fell compared with each commune’s own level in 2018. It helps you see which communes changed most for their size. A small commune can show a strong colour even if the area involved is modest. Most communes saw a fairly modest decline. The heaviest falls are in the central-east, around the main river branches, while gains are mostly in the northwest, with smaller pockets in the north and near the southern coast.</span></p>`,
+      html: `<p><span class="kick">This map shows how rice farming area rose or fell compared with each commune’s own level in 2018. It helps you see which communes changed most for their size. A small commune can show a strong colour even if the area involved is modest. Most communes saw a fairly modest decline. The heaviest falls are in the central-east, around the main river branches, while gains are mostly in the northwest, with smaller pockets in the north and near the southern coast.</span></p>`,
     },
     plantareachg: {
       caption: "Plant Area Change in cultivation practices, 2018–2024",
