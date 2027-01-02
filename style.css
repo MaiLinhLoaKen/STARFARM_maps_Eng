@@ -142,7 +142,7 @@ header a.on {
 a {
   color: inherit;
   text-decoration-color: var(--rule);
-  text-underline-offset: 4px;
+  text-underline-offset: 3px;
   text-decoration-thickness: 2px;
 }
 img {
@@ -1762,7 +1762,7 @@ footer .fund {
   z-index: 1;
   padding: 7px 16px;
   border-radius: 999px;
-  background: rgba(0, 0, 0, 0.35);
+  background: rgba(0, 0, 0, 0.135);
   color: #fff;
   font-size: 14px;
   font-weight: 700;
@@ -1774,7 +1774,7 @@ footer .fund {
 }
 .hero-home:hover,
 .hero-home:focus-visible {
-  background: rgba(0, 0, 0, 0.6);
+  background: rgba(0, 0, 0, 0.135);
 }
 @media (max-width: 760px) {
   .hero-home {
